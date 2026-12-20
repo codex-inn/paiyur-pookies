@@ -25,7 +25,7 @@ main{width:min(100%,900px);padding:30px 18px 48px;text-align:center}
 .crown{display:block;font-size:clamp(48px,9vw,76px);line-height:.9;margin:0 auto 9px;color:#ffe5a0;filter:drop-shadow(0 0 8px #ff7b16) drop-shadow(0 0 20px #ff2b13);animation:crownGlow 1.8s ease-in-out infinite alternate}
 @keyframes crestAura{from{opacity:.55;transform:scale(.92)}to{opacity:1;transform:scale(1.08)}}
 @keyframes crownGlow{from{transform:rotate(-5deg) scale(1);filter:drop-shadow(0 0 6px #ff6b22)}to{transform:rotate(5deg) scale(1.12);filter:drop-shadow(0 0 18px #ffd36b)}}
-.brand{position:sticky;top:0;z-index:15;margin:0 -18px 12px;padding:12px 10px;background:rgba(24,5,8,.88);border-bottom:1px solid #ff674d66;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font:700 10px/1.5 Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#ffd0bd;text-shadow:0 0 12px #ff553d}
+.welcome{margin:32px auto 28px;max-width:620px}.welcome h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(34px,8vw,52px);line-height:1.1;margin:0 0 12px;color:#ff8177;text-shadow:0 0 18px #ff302b55;-webkit-text-stroke:0}.welcome h1 span{color:#ffb19a;font-family:Georgia,'Times New Roman',serif;text-shadow:0 0 18px #ff302b55;-webkit-text-stroke:0}.welcome .intro{margin:0 auto;color:#f0d4cb;font-size:14px}.brand{position:sticky;top:0;z-index:15;margin:0 -18px 12px;padding:12px 10px;background:rgba(24,5,8,.88);border-bottom:1px solid #ff674d66;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font:700 10px/1.5 Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#ffd0bd;text-shadow:0 0 12px #ff553d}
 h1{font-family:"Bowlby One SC","Arial Black",sans-serif;font-size:clamp(42px,10vw,82px);line-height:.98;margin:8px 0 13px;font-weight:400;letter-spacing:.015em;text-transform:uppercase;text-shadow:0 4px 0 #570b10,0 0 10px #ffb45e,0 0 28px #ff382bcc;-webkit-text-stroke:1.2px #fff0e7;filter:drop-shadow(0 8px 13px #210307)}
 h1 span{display:inline-block;color:#ff3029;font-family:"Permanent Marker","Bowlby One SC",cursive;font-style:normal;text-shadow:2px 3px 0 #5b080b,0 0 10px #ffb15b,0 0 28px #ff241c;-webkit-text-stroke:0}
 .intro{color:var(--muted);font:14px/1.75 Arial,sans-serif;max-width:500px;margin:0 auto 23px}
@@ -50,19 +50,17 @@ h1 span{display:inline-block;color:#ff3029;font-family:"Permanent Marker","Bowlb
 button{border:0;border-radius:99px;padding:14px 22px;background:linear-gradient(135deg,#ffb09b,#ff3028 55%,#9d090d);color:#fff5f0;box-shadow:0 7px 24px #f21e1e44;font-weight:700;letter-spacing:.03em;cursor:pointer;margin:12px 5px;font-size:13px}
 button:disabled{opacity:.45;cursor:not-allowed}
 footer{margin-top:38px;color:#bd7772;font:10px Arial,sans-serif;letter-spacing:.15em}
-@media(max-width:420px){main{padding:14px 13px 40px}.brand{margin:0 -13px 10px;padding:11px 8px;font-size:9px;letter-spacing:.12em}.brand-crest{margin:5px auto 14px;padding:4px 6px 12px}.logo-art{max-height:190px}.brand-crest h1{font-size:clamp(29px,9vw,40px)}.empty{padding:20px}}
+@media(max-width:420px){main{padding:14px 13px 40px}.welcome{margin:28px auto 24px}.brand{margin:0 -13px 10px;padding:11px 8px;font-size:9px;letter-spacing:.12em}.brand-crest{margin:5px auto 14px;padding:4px 6px 12px}.logo-art{max-height:190px}.brand-crest h1{font-size:clamp(29px,9vw,40px)}.empty{padding:20px}}
 
 </style>
 </head>
 <body>
 <main>
   <div class="brand">TAMIL NADU AGRICULTURAL UNIVERSITY · RAWE 2026</div>
-  <header class="brand-crest" aria-label="Paiyur Pookies royal fire logo">
-    <div class="logo-crown" aria-label="King crown">♛</div>
-    <img class="logo-art" src="assets/paiyur-pookies-logo.webp" alt="Original PAIYUR POOKIES fiery logo"><h1>PAIYUR <span>POOKIES</span></h1>
-  </header>
-  <div class="badge">THE FIRE OF PAIYUR MEMORIES</div>
-  <p class="intro">THE KINGDOM OF MEMORIES 👑 A hidden Paiyur memory is waiting. Scratch the card to reveal a random moment from our journey! 🔥</p>
+  <section class="welcome" aria-label="Surprise memory introduction">
+    <h1>Share the <span>memories</span></h1>
+    <p class="intro">Scratch the card to reveal a surprise moment from our Paiyur journey. Every reveal is a memory. 🔥</p>
+  </section>
 
   <section class="card-wrap" aria-label="Scratch card memory">
     <div class="photo-stage" id="stage">
