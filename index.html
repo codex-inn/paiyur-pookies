@@ -103,28 +103,78 @@ function setupScratch(){
   canvas.width=Math.round(r.width*dpr);
   canvas.height=Math.round(r.height*dpr);
   ctx.setTransform(dpr,0,0,dpr,0,0);
+  const w=r.width,h=r.height,cx=w/2,cy=h/2;
   ctx.globalCompositeOperation='source-over';
-  ctx.fillStyle='#4b1014';
-  ctx.fillRect(0,0,r.width,r.height);
-  const grad=ctx.createLinearGradient(0,0,r.width,r.height);
-  grad.addColorStop(0,'#ff9b82');grad.addColorStop(.35,'#d52a25');grad.addColorStop(.7,'#651015');grad.addColorStop(1,'#21080d');
-  ctx.fillStyle=grad;ctx.fillRect(0,0,r.width,r.height);
-  ctx.textAlign='center';
-  ctx.shadowColor='#ff2b16';ctx.shadowBlur=18;
-  ctx.fillStyle='#fff4e9';ctx.font='30px Georgia';
-  ctx.fillText('♛',r.width/2,r.height/2-62);
-  ctx.font='900 '+Math.min(34,Math.max(22,r.width*.075))+'px "Arial Black",Impact,sans-serif';
-  ctx.lineWidth=1.5;ctx.strokeStyle='#651014';
-  ctx.strokeText('PAIYUR',r.width/2,r.height/2-15);
-  ctx.fillStyle='#fff7ef';ctx.fillText('PAIYUR',r.width/2,r.height/2-15);
-  ctx.font='italic 900 '+Math.min(32,Math.max(20,r.width*.07))+'px Georgia,serif';
-  ctx.fillStyle='#ff3b24';ctx.strokeStyle='#fff0e9';ctx.lineWidth=.7;
-  ctx.strokeText('POOKIES',r.width/2,r.height/2+23);
-  ctx.fillText('POOKIES',r.width/2,r.height/2+23);
-  ctx.shadowBlur=0;ctx.font='bold 10px Arial,sans-serif';
-  ctx.fillStyle='#fff0e9';ctx.fillText('🔥  RUB TO UNLOCK THE MEMORY  🔥',r.width/2,r.height/2+58);
+  ctx.clearRect(0,0,w,h);
+
+  // Deep molten-red enamel base with a luminous central aura.
+  const base=ctx.createLinearGradient(0,0,w,h);
+  base.addColorStop(0,'#ffb19b');base.addColorStop(.22,'#e64a36');
+  base.addColorStop(.55,'#8e1019');base.addColorStop(1,'#21050d');
+  ctx.fillStyle=base;ctx.fillRect(0,0,w,h);
+  const aura=ctx.createRadialGradient(cx,cy*.88,4,cx,cy,w*.78);
+  aura.addColorStop(0,'rgba(255,210,133,.48)');
+  aura.addColorStop(.28,'rgba(255,76,36,.28)');
+  aura.addColorStop(.68,'rgba(120,4,20,.12)');
+  aura.addColorStop(1,'rgba(10,0,5,.55)');
+  ctx.fillStyle=aura;ctx.fillRect(0,0,w,h);
+
+  // Fine double frame and corner ornaments.
+  ctx.save();
+  ctx.strokeStyle='rgba(255,218,163,.72)';ctx.lineWidth=1;
+  ctx.strokeRect(10,10,w-20,h-20);
+  ctx.strokeStyle='rgba(255,103,62,.7)';ctx.lineWidth=2;
+  ctx.strokeRect(15,15,w-30,h-30);
+  const s=18;
+  [[20,20,1,1],[w-20,20,-1,1],[20,h-20,1,-1],[w-20,h-20,-1,-1]].forEach(([x,y,dx,dy])=>{
+    ctx.beginPath();ctx.moveTo(x,y+dy*s);ctx.lineTo(x,y);ctx.lineTo(x+dx*s,y);ctx.stroke();
+  });
+  ctx.restore();
+
+  // Scattered glowing embers around the perimeter.
+  for(let i=0;i<48;i++){
+    const a=(Math.PI*2*i)/48;
+    const rx=w*(.39+Math.random()*.09), ry=h*(.38+Math.random()*.09);
+    const x=cx+Math.cos(a)*rx,y=cy+Math.sin(a)*ry;
+    const rad=1+Math.random()*2.3;
+    ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);
+    ctx.fillStyle=i%3===0?'rgba(255,231,167,.95)':'rgba(255,88,44,.85)';
+    ctx.shadowColor='#ff4a20';ctx.shadowBlur=10;ctx.fill();
+  }
+  ctx.shadowBlur=0;
+
+  // Centerpiece medallion and royal mark.
+  const badgeR=Math.min(w*.31,h*.31,118);
+  ctx.beginPath();ctx.arc(cx,cy-8,badgeR,0,Math.PI*2);
+  ctx.fillStyle='rgba(42,3,13,.25)';ctx.fill();
+  ctx.strokeStyle='rgba(255,207,133,.9)';ctx.lineWidth=1.5;ctx.stroke();
+  ctx.beginPath();ctx.arc(cx,cy-8,badgeR-7,0,Math.PI*2);
+  ctx.strokeStyle='rgba(255,115,67,.8)';ctx.lineWidth=1;ctx.stroke();
+
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.shadowColor='#ff9b32';ctx.shadowBlur=19;
+  ctx.font='30px Georgia,serif';ctx.fillStyle='#fff1c9';
+  ctx.fillText('♛',cx,cy-badgeR*.56);
+  ctx.shadowBlur=12;
+  ctx.font='900 '+Math.min(37,Math.max(25,w*.085))+'px "Arial Black",Impact,sans-serif';
+  ctx.lineJoin='round';ctx.lineWidth=2.5;ctx.strokeStyle='#5a0710';
+  ctx.strokeText('PAIYUR',cx,cy-10);
+  ctx.fillStyle='#fff8eb';ctx.fillText('PAIYUR',cx,cy-10);
+  ctx.font='italic 900 '+Math.min(31,Math.max(21,w*.073))+'px Georgia,serif';
+  ctx.lineWidth=1;ctx.strokeStyle='#ffd5a0';ctx.strokeText('POOKIES',cx,cy+27);
+  ctx.fillStyle='#ff543c';ctx.fillText('POOKIES',cx,cy+27);
+  ctx.shadowBlur=0;
+  ctx.font='bold 10px Arial,sans-serif';ctx.fillStyle='#fff0dc';
+  ctx.fillText('✦  RUB TO UNLOCK THE MEMORY  ✦',cx,cy+badgeR*.72);
+
+  // Tiny ornamental stars.
+  ctx.fillStyle='#ffe0a0';
+  [[cx-badgeR-8,cy-2],[cx+badgeR+8,cy-2],[cx,cy-badgeR-10],[cx,cy+badgeR+10]].forEach(([x,y])=>{
+    ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/4);ctx.fillRect(-3,-3,6,6);ctx.restore();
+  });
   ctx.globalCompositeOperation='destination-out';
-  canvas.style.display='block';canvas.style.opacity='1';revealed=false;
+  canvas.style.display='block';canvas.style.opacity='1';canvas.style.transition='';
+  revealed=false;
 }
 function revealMemory(){
   if(!memories.length)return;
