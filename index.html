@@ -14,7 +14,9 @@ body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,'Times New
 body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 10%,rgba(255,40,24,.20),transparent 55%),linear-gradient(90deg,rgba(0,0,0,.22),transparent 45%,rgba(0,0,0,.22));z-index:0}
 main{position:relative;z-index:1}
 main{width:min(100%,900px);padding:30px 18px 48px;text-align:center}
-.brand-crest{position:relative;width:min(100%,680px);margin:5px auto 16px;padding:19px 12px 15px;isolation:isolate}
+.brand-crest{position:relative;width:min(100%,900px);margin:8px auto 18px;padding:8px 10px 16px;isolation:isolate}
+.logo-art{display:block;width:100%;height:auto;max-height:390px;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 12px 25px #180307aa) drop-shadow(0 0 13px #ff541f66)}
+.logo-crown{position:absolute;z-index:2;top:-4px;left:50%;transform:translateX(-50%);font-size:clamp(30px,5vw,46px);line-height:1;color:#ffe8a5;text-shadow:0 0 8px #ffb12e,0 0 22px #ff2b13;filter:drop-shadow(0 0 8px #ff4a16);animation:crownGlow 1.8s ease-in-out infinite alternate}
 .brand-crest:before{content:"";position:absolute;inset:12% 8% 0;border-radius:50%;background:radial-gradient(ellipse,rgba(255,87,22,.34),rgba(177,12,15,.12) 48%,transparent 72%);filter:blur(17px);z-index:-1;animation:crestAura 2.4s ease-in-out infinite alternate}
 .brand-crest:after{content:"";position:absolute;left:16%;right:16%;bottom:4px;height:1px;background:linear-gradient(90deg,transparent,#ffb45e, #ff3c20,#ffb45e,transparent);box-shadow:0 0 13px 3px #ff4a1c88}
 .crown{display:block;font-size:clamp(48px,9vw,76px);line-height:.9;margin:0 auto 9px;color:#ffe5a0;filter:drop-shadow(0 0 8px #ff7b16) drop-shadow(0 0 20px #ff2b13);animation:crownGlow 1.8s ease-in-out infinite alternate}
@@ -60,8 +62,8 @@ footer{margin-top:38px;color:#bd7772;font:10px Arial,sans-serif;letter-spacing:.
 <main>
   <div class="brand">TAMIL NADU AGRICULTURAL UNIVERSITY · RAWE 2026</div>
   <header class="brand-crest" aria-label="Paiyur Pookies royal fire logo">
-    <div class="crown" aria-label="King crown">♛</div>
-    <h1>PAIYUR <span>POOKIES</span></h1>
+    <div class="logo-crown" aria-label="King crown">♛</div>
+    <img class="logo-art" src="assets/paiyur-pookies-logo.jpg" alt="Original fiery PAIYUR POOKIES logo">
   </header>
   <div class="badge">THE FIRE OF PAIYUR MEMORIES</div>
   <p class="intro">THE KINGDOM OF MEMORIES 👑 One scratch unlocks a Paiyur moment. Rub to reveal the photo and celebrate our journey in fire mode! 🔥</p>
