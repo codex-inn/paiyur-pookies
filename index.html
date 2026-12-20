@@ -122,6 +122,23 @@ body:after{background:linear-gradient(180deg,rgba(15,7,22,.5),rgba(14,7,20,.75))
 @media(prefers-reduced-motion:reduce){.brand-crown-top{animation:none}}
 
 
+/* QR match celebration and memory unlock */
+.memory-congrats{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:radial-gradient(circle at 50% 35%,#6b245bdf,#100817f5 72%);backdrop-filter:blur(9px)}
+.memory-congrats[hidden]{display:none}
+.congrats-card{position:relative;overflow:hidden;width:min(100%,480px);padding:30px 20px 26px;border:2px solid #ffb8dc;border-radius:28px;text-align:center;background:linear-gradient(150deg,#35143d,#1a1028 58%,#4b1d46);box-shadow:0 0 22px #ff7fbe99,0 0 65px #b84d9c66,inset 0 0 30px #ffb5df18;animation:congratsPop .65s cubic-bezier(.2,.9,.25,1.2) both}
+.congrats-card:before{content:"";position:absolute;inset:8px;border:1px solid #f5b6d6a8;border-radius:21px;pointer-events:none}
+.congrats-crown{font-size:54px;line-height:1.1;color:#ffe49a;text-shadow:0 0 16px #ffd36b,0 0 32px #e879ad;animation:crownPulse 1.4s ease-in-out infinite alternate}
+.congrats-kicker{margin:12px 0;color:#ffd4e9;font:800 11px Arial,sans-serif;letter-spacing:.16em}
+.congrats-card h2{margin:8px 0;color:#fff1f8;font:900 clamp(27px,7vw,42px)/1.08 Georgia,serif;text-shadow:0 0 12px #ff82c4,0 0 26px #e879ad;letter-spacing:.03em}
+.congrats-glow{font-size:36px;margin:7px 0;filter:drop-shadow(0 0 12px #ff8acb)}
+.congrats-main{margin:8px 0 3px;color:#f6c8e0;font:800 14px Arial,sans-serif;letter-spacing:.2em}
+.congrats-memory{margin:4px 0 12px;color:#ffe3a2;font:900 clamp(20px,5vw,29px)/1.2 Georgia,serif;text-shadow:0 0 14px #e5a34d;letter-spacing:.035em}
+.congrats-small{color:#e9c8dc;font:13px/1.5 Arial,sans-serif}
+.congrats-card button{position:relative;z-index:1;margin:15px 0 0;padding:14px 20px;border:1px solid #ffe3ef;border-radius:999px;color:#32132f;background:linear-gradient(100deg,#ffd5e8,#ff9ccc,#ffe4a6);font:900 13px Arial,sans-serif;letter-spacing:.04em;box-shadow:0 0 22px #ff9ccc99;cursor:pointer;animation:buttonGlow 1.5s ease-in-out infinite alternate}
+@keyframes congratsPop{from{opacity:0;transform:translateY(22px) scale(.88)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes crownPulse{to{transform:scale(1.1);filter:brightness(1.25)}}
+@keyframes buttonGlow{to{box-shadow:0 0 30px #ffb6dc,0 0 48px #e879ad88}}
+@media(prefers-reduced-motion:reduce){.congrats-card,.congrats-crown,.congrats-card button{animation:none}}
 /* QR target mini-game */
 .shoot-panel{position:relative;z-index:8;width:min(100%,490px);margin:0 auto 28px;padding:3px;border:1px solid #f2a6d0;border-radius:25px;background:linear-gradient(135deg,#e879ad,#633a75,#f6b6d7);box-shadow:0 0 26px #e879ad66,0 20px 55px #0009}
 .shoot-panel[hidden]{display:none}
@@ -180,6 +197,18 @@ body:after{background:linear-gradient(180deg,rgba(15,7,22,.5),rgba(14,7,20,.75))
     </div>
   </section>
 
+  <section id="memoryCongrats" class="memory-congrats" hidden role="dialog" aria-modal="true" aria-labelledby="congratsTitle">
+    <div class="congrats-card">
+      <div class="congrats-crown">♛</div>
+      <div class="congrats-kicker">🎯 PERFECT SHOT · QR MATCHED 🎯</div>
+      <h2 id="congratsTitle">CONGRATULATIONS!</h2>
+      <div class="congrats-glow">💖</div>
+      <p class="congrats-main">YOU UNLOCKED</p>
+      <p class="congrats-memory">ONE PAIYUR POOKIES MEMORY</p>
+      <p class="congrats-small">A little surprise from our forever family awaits…</p>
+      <button id="openUnlockedMemory" type="button">✨ SCRATCH YOUR MEMORY ✨</button>
+    </div>
+  </section>
   <section class="card-wrap" id="memoryCard" aria-label="Scratch card memory" style="display:none">
     <div class="photo-stage" id="stage">
       <img id="memoryPhoto" src="assets/paiyur-fire-team-bg.webp" alt="Paiyur Pookies team poster memory" style="display:block">
@@ -383,9 +412,19 @@ function shootAtTarget(){
   }
   shootStatus.textContent='🎯 DIRECT HIT! MEMORY UNLOCKED!';
   shootButton.disabled=true;
-  if('vibrate' in navigator){try{navigator.vibrate([90,50,180]);}catch(e){}}
-  setTimeout(()=>{closeShootChallenge();revealMemory();},650);
+  if('vibrate' in navigator){try{navigator.vibrate([160,70,220,80,320,100,450]);}catch(e){}}
+  setTimeout(()=>{
+    closeShootChallenge();
+    document.getElementById('memoryCongrats').hidden=false;
+    document.getElementById('generateMemory').style.display='none';
+    fireCelebration();
+  },450);
 }
+document.getElementById('openUnlockedMemory').addEventListener('click',()=>{
+  document.getElementById('memoryCongrats').hidden=true;
+  revealMemory();
+  if('vibrate' in navigator){try{navigator.vibrate([100,50,180]);}catch(e){}}
+});
 /* The start button uses an inline handler so it remains directly clickable. */
 shootButton.addEventListener('click',shootAtTarget);
 document.getElementById('closeShoot').addEventListener('click',closeShootChallenge);
