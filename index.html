@@ -56,6 +56,25 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .qr-fallback{color:#172218;font:12px Arial,sans-serif;padding:65px 10px}
 footer{margin-top:38px;color:#bd7772;font:10px Arial,sans-serif;letter-spacing:.15em}
 @media(max-width:420px){main{padding:25px 13px 40px}.empty{padding:20px}}
+
+#gallery{margin:48px auto 0;max-width:760px;text-align:left}
+.gallery-head{text-align:center;margin-bottom:20px}
+.gallery-head h2{font-size:clamp(27px,5vw,38px);font-weight:400;color:#ff9b82;margin:0 0 8px}
+.gallery-head p{font:12px/1.7 Arial,sans-serif;color:var(--muted);margin:0}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gallery-tile{position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid #ffffff20;border-radius:12px;background:#21080d;cursor:pointer;padding:0;margin:0;box-shadow:0 8px 22px #0006}
+.gallery-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.gallery-tile:hover img{transform:scale(1.07)}
+.gallery-tile span{position:absolute;left:0;right:0;bottom:0;padding:23px 8px 9px;background:linear-gradient(transparent,#120508dd);font:10px Arial,sans-serif;color:#fff;text-align:left}
+.gallery-more{text-align:center;color:#bd8981;font:10px Arial,sans-serif;letter-spacing:.12em;margin:15px 0}
+#lightbox{position:fixed;inset:0;z-index:20;background:rgba(6,2,4,.94);display:none;align-items:center;justify-content:center;padding:20px}
+#lightbox.open{display:flex}
+#lightbox figure{margin:0;max-width:min(100%,900px);max-height:100%;text-align:center}
+#lightbox img{max-width:100%;max-height:78vh;object-fit:contain;border-radius:10px;box-shadow:0 18px 60px #000}
+#lightbox figcaption{color:#ffe0d7;font:13px/1.6 Arial,sans-serif;margin-top:12px}
+#lightboxClose{position:absolute;top:15px;right:15px;background:#4b1015;border:1px solid #ff8a72;padding:10px 15px;margin:0}
+@media(max-width:520px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+
 </style>
 </head>
 <body>
@@ -94,11 +113,39 @@ footer{margin-top:38px;color:#bd7772;font:10px Arial,sans-serif;letter-spacing:.
     <div id="qrcode"><div class="qr-fallback">Preparing QR code…</div></div>
     <br><button id="downloadQr" disabled>Download QR code</button>
   </section>
+
+  <section id="gallery" aria-label="Paiyur Pookies photo gallery">
+    <div class="gallery-head"><h2>Our memories, forever 🔥</h2><p>50 moments. One Paiyur family. Tap any photo to view it full screen.</p></div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+    <p class="gallery-more">PAIYUR · RAWE 2026 · ALWAYS A FAMILY</p>
+  </section>
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Full-screen memory viewer">
+    <button id="lightboxClose" type="button" aria-label="Close photo">✕ Close</button>
+    <figure><img id="lightboxImage" alt="Paiyur Pookies memory"><figcaption id="lightboxCaption"></figcaption></figure>
+  </div>
+
   <footer>MADE WITH ❤️ FOR THE PAIYUR RAWE FAMILY</footer>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-const memories=[{src:'assets/paiyur-fire-team-bg.webp',caption:'Paiyur Pookies — Our Team, Our Fire',date:'PAIYUR · RAWE 2026'}];
+const memories=[{src:'assets/gallery/memory-01.webp',caption:'Paiyur Pookies · Memory 0',date:'02 Oct 2026'},{src:'assets/gallery/memory-02.webp',caption:'Paiyur Pookies · Memory 1',date:'02 Oct 2026'},{src:'assets/gallery/memory-03.webp',caption:'Paiyur Pookies · Memory 2',date:'15 Oct 2026'},{src:'assets/gallery/memory-04.webp',caption:'Paiyur Pookies · Memory 3',date:'16 Oct 2026'},{src:'assets/gallery/memory-05.webp',caption:'Paiyur Pookies · Memory 4',date:'21 Oct 2026'},{src:'assets/gallery/memory-06.webp',caption:'Paiyur Pookies · Memory 5',date:'26 Oct 2026'},{src:'assets/gallery/memory-07.webp',caption:'Paiyur Pookies · Memory 6',date:'26 Oct 2026'},{src:'assets/gallery/memory-08.webp',caption:'Paiyur Pookies · Memory 7',date:'26 Oct 2026'},{src:'assets/gallery/memory-09.webp',caption:'Paiyur Pookies · Memory 8',date:'26 Oct 2026'},{src:'assets/gallery/memory-10.webp',caption:'Paiyur Pookies · Memory 9',date:'26 Oct 2026'},{src:'assets/gallery/memory-11.webp',caption:'Paiyur Pookies · Memory 10',date:'26 Oct 2026'},{src:'assets/gallery/memory-12.webp',caption:'Paiyur Pookies · Memory 11',date:'26 Oct 2026'},{src:'assets/gallery/memory-13.webp',caption:'Paiyur Pookies · Memory 12',date:'26 Oct 2026'},{src:'assets/gallery/memory-14.webp',caption:'Paiyur Pookies · Memory 13',date:'26 Oct 2026'},{src:'assets/gallery/memory-15.webp',caption:'Paiyur Pookies · Memory 14',date:'26 Oct 2026'},{src:'assets/gallery/memory-16.webp',caption:'Paiyur Pookies · Memory 15',date:'26 Oct 2026'},{src:'assets/gallery/memory-17.webp',caption:'Paiyur Pookies · Memory 16',date:'26 Oct 2026'},{src:'assets/gallery/memory-18.webp',caption:'Paiyur Pookies · Memory 17',date:'26 Oct 2026'},{src:'assets/gallery/memory-19.webp',caption:'Paiyur Pookies · Memory 18',date:'28 Oct 2026'},{src:'assets/gallery/memory-20.webp',caption:'Paiyur Pookies · Memory 19',date:'28 Oct 2026'},{src:'assets/gallery/memory-21.webp',caption:'Paiyur Pookies · Memory 20',date:'13 Nov 2026'},{src:'assets/gallery/memory-22.webp',caption:'Paiyur Pookies · Memory 21',date:'14 Nov 2026'},{src:'assets/gallery/memory-23.webp',caption:'Paiyur Pookies · Memory 22',date:'19 Nov 2026'},{src:'assets/gallery/memory-24.webp',caption:'Paiyur Pookies · Memory 23',date:'19 Nov 2026'},{src:'assets/gallery/memory-25.webp',caption:'Paiyur Pookies · Memory 24',date:'19 Nov 2026'},{src:'assets/gallery/memory-26.webp',caption:'Paiyur Pookies · Memory 25',date:'19 Nov 2026'},{src:'assets/gallery/memory-27.webp',caption:'Paiyur Pookies · Memory 26',date:'26 Nov 2026'},{src:'assets/gallery/memory-28.webp',caption:'Paiyur Pookies · Memory 27',date:'04 Dec 2026'},{src:'assets/gallery/memory-29.webp',caption:'Paiyur Pookies · Memory 28',date:'04 Dec 2026'},{src:'assets/gallery/memory-30.webp',caption:'Paiyur Pookies · Memory 29',date:'05 Dec 2026'},{src:'assets/gallery/memory-31.webp',caption:'Paiyur Pookies · Memory 30',date:'12 Dec 2026'},{src:'assets/gallery/memory-32.webp',caption:'Paiyur Pookies · Memory 31',date:'15 Dec 2026'},{src:'assets/gallery/memory-33.webp',caption:'Paiyur Pookies · Memory 32',date:'15 Dec 2026'},{src:'assets/gallery/memory-34.webp',caption:'Paiyur Pookies · Memory 33',date:'16 Dec 2026'},{src:'assets/gallery/memory-35.webp',caption:'Paiyur Pookies · Memory 34',date:'16 Dec 2026'},{src:'assets/gallery/memory-36.webp',caption:'Paiyur Pookies · Memory 35',date:'16 Dec 2026'},{src:'assets/gallery/memory-37.webp',caption:'Paiyur Pookies · Memory 36',date:'03 Oct 2026'},{src:'assets/gallery/memory-38.webp',caption:'Paiyur Pookies · Memory 37',date:'16 Oct 2026'},{src:'assets/gallery/memory-39.webp',caption:'Paiyur Pookies · Memory 38',date:'21 Oct 2026'},{src:'assets/gallery/memory-40.webp',caption:'Paiyur Pookies · Memory 39',date:'26 Oct 2026'},{src:'assets/gallery/memory-41.webp',caption:'Paiyur Pookies · Memory 40',date:'26 Oct 2026'},{src:'assets/gallery/memory-42.webp',caption:'Paiyur Pookies · Memory 41',date:'02 Nov 2026'},{src:'assets/gallery/memory-43.webp',caption:'Paiyur Pookies · Memory 42',date:'25 Nov 2026'},{src:'assets/gallery/memory-44.webp',caption:'Paiyur Pookies · Memory 43',date:'PAIYUR · RAWE 2026'},{src:'assets/gallery/memory-45.webp',caption:'Paiyur Pookies · Memory 44',date:'PAIYUR · RAWE 2026'},{src:'assets/gallery/memory-46.webp',caption:'Paiyur Pookies · Memory 45',date:'PAIYUR · RAWE 2026'},{src:'assets/gallery/memory-47.webp',caption:'Paiyur Pookies · Memory 46',date:'PAIYUR · RAWE 2026'},{src:'assets/gallery/memory-48.webp',caption:'Paiyur Pookies · Memory 47',date:'PAIYUR · RAWE 2026'},{src:'assets/gallery/memory-49.webp',caption:'Paiyur Pookies · Memory 48',date:'PAIYUR · RAWE 2026'},{src:'assets/gallery/memory-50.webp',caption:'Paiyur Pookies · Memory 49',date:'PAIYUR · RAWE 2026'}];
+
+const galleryGrid=document.getElementById('galleryGrid');
+const lightbox=document.getElementById('lightbox');
+const lightboxImage=document.getElementById('lightboxImage');
+const lightboxCaption=document.getElementById('lightboxCaption');
+memories.forEach((m,i)=>{
+  const b=document.createElement('button');b.className='gallery-tile';b.type='button';
+  const img=document.createElement('img');img.src=m.src;img.alt=m.caption;img.loading='lazy';img.decoding='async';
+  const label=document.createElement('span');label.textContent=m.date+' · '+String(i+1).padStart(2,'0');
+  b.append(img,label);b.addEventListener('click',()=>{lightboxImage.src=m.src;lightboxCaption.textContent=m.caption+' · '+m.date;lightbox.classList.add('open');document.body.style.overflow='hidden';});
+  galleryGrid.appendChild(b);
+});
+function closeLightbox(){lightbox.classList.remove('open');document.body.style.overflow='';lightboxImage.removeAttribute('src');}
+document.getElementById('lightboxClose').addEventListener('click',closeLightbox);
+lightbox.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox();});
+
 const photo=document.getElementById('memoryPhoto');
 const empty=document.getElementById('empty');
 const canvas=document.getElementById('scratch');
