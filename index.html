@@ -139,6 +139,24 @@ body:after{background:linear-gradient(180deg,rgba(15,7,22,.5),rgba(14,7,20,.75))
 @keyframes crownPulse{to{transform:scale(1.1);filter:brightness(1.25)}}
 @keyframes buttonGlow{to{box-shadow:0 0 30px #ffb6dc,0 0 48px #e879ad88}}
 @media(prefers-reduced-motion:reduce){.congrats-card,.congrats-crown,.congrats-card button{animation:none}}
+/* Pookie target QR generator */
+.target-generator{width:min(100%,490px);margin:20px auto 30px}
+.qr-toggle,.qr-download{border:1px solid #ffd0e5;border-radius:999px;padding:13px 20px;color:#fff1f8;background:linear-gradient(100deg,#8b286d,#bd4c91,#7d3b9c);font:800 13px Arial,sans-serif;letter-spacing:.04em;box-shadow:0 0 18px #e879ad66;cursor:pointer}
+.qr-generator-panel{margin-top:14px;padding:22px 16px;border:1px solid #f2a6d0;border-radius:24px;background:linear-gradient(145deg,#26132f,#120c1d);box-shadow:0 0 26px #e879ad55}
+.qr-generator-panel[hidden]{display:none}
+.qr-generator-panel h2{margin:0;color:#ffe0f0;font:800 22px Georgia,serif;text-shadow:0 0 12px #e879ad}
+.qr-generator-panel p{color:#e9c8dc;font:13px/1.5 Arial,sans-serif}
+.qr-target-art{position:relative;display:grid;place-items:center;width:280px;height:280px;max-width:85vw;margin:18px auto;background:radial-gradient(circle,#5a2057 0 42%,#2a1238 43% 60%,#160d20 61%);border-radius:50%;box-shadow:0 0 25px #f28acb99,inset 0 0 25px #e879ad55}
+.qr-ring{position:absolute;border:2px solid #ffb6dc;border-radius:50%;pointer-events:none}
+.qr-ring-outer{inset:3px;border-style:dashed;box-shadow:0 0 13px #ff8bc9}
+.qr-ring-middle{inset:24px;border-color:#ffd98b}
+.qr-code-box{position:relative;z-index:2;width:174px;height:174px;padding:8px;background:#fff;border:4px solid #ffe0ef;border-radius:12px;display:grid;place-items:center;box-shadow:0 0 16px #ffb6dc}
+.qr-code-box canvas,.qr-code-box img{display:block!important;width:158px!important;height:158px!important;image-rendering:pixelated}
+.qr-crown{position:absolute;z-index:3;top:48px;left:50%;transform:translateX(-50%);padding:1px 7px;color:#6c164c;background:#ffe4a6;border:2px solid #fff0c7;border-radius:8px;font-size:19px;line-height:1.2;box-shadow:0 0 12px #ffd36b;pointer-events:none}
+.qr-target-label{display:block;margin:8px 0 14px;color:#ffe3a2;font:900 12px Arial,sans-serif;letter-spacing:.12em}
+.qr-download{background:linear-gradient(100deg,#e8a74b,#ffe0a0);color:#38172e}
+.qr-generator-panel small{display:block;margin:12px auto 0;max-width:320px;color:#cdaec5;font:11px/1.5 Arial,sans-serif}
+#qrGeneratorStatus{min-height:18px;color:#ffd0e5;font-size:11px}
 /* QR target mini-game */
 .shoot-panel{position:relative;z-index:8;width:min(100%,490px);margin:0 auto 28px;padding:3px;border:1px solid #f2a6d0;border-radius:25px;background:linear-gradient(135deg,#e879ad,#633a75,#f6b6d7);box-shadow:0 0 26px #e879ad66,0 20px 55px #0009}
 .shoot-panel[hidden]{display:none}
@@ -197,6 +215,22 @@ body:after{background:linear-gradient(180deg,rgba(15,7,22,.5),rgba(14,7,20,.75))
     </div>
   </section>
 
+  <section class="target-generator" aria-label="Target QR code generator">
+    <button type="button" id="toggleQrGenerator" class="qr-toggle">🎯 CREATE YOUR POOKIE TARGET QR</button>
+    <div id="qrGeneratorPanel" class="qr-generator-panel" hidden>
+      <h2>👑 Pookie Target QR Generator</h2>
+      <p>One QR code. One Paiyur family. Scan to open our memory website.</p>
+      <div class="qr-target-art">
+        <div class="qr-ring qr-ring-outer"></div><div class="qr-ring qr-ring-middle"></div>
+        <div id="pookieTargetQr" class="qr-code-box" aria-label="Website QR code"></div>
+        <span class="qr-crown">♛</span>
+      </div>
+      <strong class="qr-target-label">PAIYUR POOKIES · AIM & SCAN</strong>
+      <button type="button" id="downloadTargetQr" class="qr-download">⬇ DOWNLOAD TARGET QR · PNG</button>
+      <small>Print this target and scan it to open the same website. No second QR is created.</small>
+      <p id="qrGeneratorStatus" role="status"></p>
+    </div>
+  </section>
   <section id="memoryCongrats" class="memory-congrats" hidden role="dialog" aria-modal="true" aria-labelledby="congratsTitle">
     <div class="congrats-card">
       <div class="congrats-crown">♛</div>
@@ -234,7 +268,8 @@ body:after{background:linear-gradient(180deg,rgba(15,7,22,.5),rgba(14,7,20,.75))
     <div><span>☆</span><small>Experiences</small></div>
   </section>
 <footer class="royal-footer"><div class="footer-rule">━━━━━━━━━━━━━━ ♛ ━━━━━━━━━━━━━━</div><em>50 Moments. One Family.</em><strong>FOREVER PAIYUR POOKIES ❤️</strong><div class="footer-rule">━━━━━━━━━━━━━━━━━━━━━━━━━━━━</div></footer>
-</main><script>
+</main><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
 const memories=[{src:'assets/memory-01.webp',caption:"Attendance: 100%. Sleep schedule: missing. 😂📸",date:"02 Oct 2026"},{src:'assets/memory-02.webp',caption:"One team, unlimited comedy scenes. 🤣🔥",date:"02 Oct 2026"},{src:'assets/memory-03.webp',caption:"Serious faces, unserious memories. 😎😂",date:"15 Oct 2026"},{src:'assets/memory-04.webp',caption:"RAWE fieldwork or a movie shooting? 🎬🌾",date:"16 Oct 2026"},{src:'assets/memory-05.webp',caption:"Proof that our gang can never stay normal. 🤪👑",date:"21 Oct 2026"},{src:'assets/memory-06.webp',caption:"Camera caught us before we could act decent. 📸😂",date:"26 Oct 2026"},{src:'assets/memory-07.webp',caption:"Teamwork makes the dream work… and the jokes louder. 🤝🤣",date:"26 Oct 2026"},{src:'assets/memory-08.webp',caption:"Too many legends in one frame. ⭐😎",date:"26 Oct 2026"},{src:'assets/memory-09.webp',caption:"Professional outside, Pookies inside. 🕴️😂",date:"26 Oct 2026"},{src:'assets/memory-10.webp',caption:"Field visit completed. Nonsense level: excellent. 🌱🤣",date:"26 Oct 2026"},{src:'assets/memory-11.webp',caption:"Some came to learn, everyone came to laugh. 😂🌾",date:"26 Oct 2026"},{src:'assets/memory-12.webp',caption:"Group photo: 10% posing, 90% confusion. 📸🤔",date:"26 Oct 2026"},{src:'assets/memory-13.webp',caption:"Memories loading… dignity not found. 😭😂",date:"26 Oct 2026"},{src:'assets/memory-14.webp',caption:"RAWE days, full-time fun. 🔥🎉",date:"26 Oct 2026"},{src:'assets/memory-15.webp',caption:"Even the camera needed a break from us. 📷🤣",date:"26 Oct 2026"},{src:'assets/memory-16.webp',caption:"Squad goals with a little extra chaos. 👑🤪",date:"26 Oct 2026"},{src:'assets/memory-17.webp',caption:"Good friends, great memories, zero silence. ❤️😂",date:"26 Oct 2026"},{src:'assets/memory-18.webp',caption:"One frame, a hundred inside jokes. 🤣✨",date:"26 Oct 2026"},{src:'assets/memory-19.webp',caption:"Looking like a team, behaving like a circus. 🎪😎",date:"28 Oct 2026"},{src:'assets/memory-20.webp',caption:"Best part of the trip? This crazy company. 🚌❤️",date:"28 Oct 2026"},{src:'assets/memory-21.webp',caption:"Work hard, laugh harder. 🌾😂",date:"13 Nov 2026"},{src:'assets/memory-22.webp',caption:"Someone said ‘be natural’… and this happened. 🤣📸",date:"14 Nov 2026"},{src:'assets/memory-23.webp',caption:"Too iconic to be a normal group photo. 👑🔥",date:"19 Nov 2026"},{src:'assets/memory-24.webp',caption:"RAWE report: friendship levels outstanding. 📝❤️",date:"19 Nov 2026"},{src:'assets/memory-25.webp',caption:"Faces say formal. Vibes say festival. 🎉😎",date:"19 Nov 2026"},{src:'assets/memory-26.webp',caption:"Another day, another legendary Pookies moment. ✨😂",date:"19 Nov 2026"},{src:'assets/memory-27.webp',caption:"Serious memories made by unserious people. 🤭📸",date:"26 Nov 2026"},{src:'assets/memory-28.webp',caption:"Squad assembled. Common sense disconnected. 🤣⚡",date:"04 Dec 2026"},{src:'assets/memory-29.webp',caption:"Not just classmates — certified memory makers. ❤️👑",date:"04 Dec 2026"},{src:'assets/memory-30.webp',caption:"One journey, countless reasons to smile. 😊🔥",date:"05 Dec 2026"},{src:'assets/memory-31.webp',caption:"Behind every good photo is someone shouting ‘one more!’ 📸😂",date:"12 Dec 2026"},{src:'assets/memory-32.webp',caption:"Team Paiyur: powered by friendship and snacks. 🍪🤣",date:"15 Dec 2026"},{src:'assets/memory-33.webp',caption:"Even our candid moments deserve an award. 🏆😆",date:"15 Dec 2026"},{src:'assets/memory-34.webp',caption:"Memories so good, the group chat can't handle them. 💬🔥",date:"16 Dec 2026"},{src:'assets/memory-35.webp',caption:"Officially a team, unofficially a comedy club. 🎭😂",date:"16 Dec 2026"},{src:'assets/memory-36.webp',caption:"Forever young, forever Pookies. ❤️👑",date:"16 Dec 2026"},{src:'assets/memory-37.webp',caption:"Fieldwork outside, friendship everywhere. 🌱🤝",date:"03 Oct 2026"},{src:'assets/memory-38.webp',caption:"Smile now, roast each other later. 😁🤣",date:"16 Oct 2026"},{src:'assets/memory-39.webp',caption:"Just a little proof that we had the best time. 📸✨",date:"21 Oct 2026"},{src:'assets/memory-40.webp',caption:"Legends don't pose. They create memories. 😎🔥",date:"26 Oct 2026"},{src:'assets/memory-41.webp',caption:"One photo, full battery of laughter. 🔋😂",date:"26 Oct 2026"},{src:'assets/memory-42.webp',caption:"Good vibes were the actual project outcome. 🌟🌾",date:"02 Nov 2026"},{src:'assets/memory-43.webp',caption:"Team photo approved by the Department of Fun. 📝🤣",date:"25 Nov 2026"},{src:'assets/memory-44.webp',caption:"These memories deserve their own attendance sheet. ✅❤️",date:"PAIYUR · RAWE 2026"},{src:'assets/memory-45.webp',caption:"Different personalities, one Paiyur family. 👑🤝",date:"PAIYUR · RAWE 2026"},{src:'assets/memory-46.webp',caption:"Still friends after all those group assignments. That's talent. 😂📚",date:"PAIYUR · RAWE 2026"},{src:'assets/memory-47.webp',caption:"Too much friendship for one camera roll. 📸❤️",date:"PAIYUR · RAWE 2026"},{src:'assets/memory-48.webp',caption:"Every Pookie has a story. This one is priceless. ✨😄",date:"PAIYUR · RAWE 2026"},{src:'assets/memory-49.webp',caption:"From first hello to forever memories. 🥹🔥",date:"PAIYUR · RAWE 2026"},{src:'assets/memory-50.webp',caption:"Paiyur Pookies: no retakes for these memories. 👑📷",date:"PAIYUR · RAWE 2026"}]; 
 document.getElementById('memoryTotal').textContent=memories.length;
 
@@ -345,6 +380,50 @@ photo.onerror=()=>{photo.style.display='none';empty.style.display='block'};
 photo.onload=()=>{photo.style.display='block';empty.style.display='none'};
 photo.style.display='none';empty.style.display='none';
 
+/* Pookie target QR generator */
+const qrGeneratorPanel=document.getElementById('qrGeneratorPanel');
+const qrGeneratorStatus=document.getElementById('qrGeneratorStatus');
+let pookieQrReady=false;
+function buildPookieTargetQr(){
+  if(pookieQrReady)return;
+  const host=document.getElementById('pookieTargetQr');
+  if(typeof QRCode==='undefined'){
+    qrGeneratorStatus.textContent='QR generator library did not load. Check your internet connection and reopen this section.';
+    return;
+  }
+  host.innerHTML='';
+  new QRCode(host,{text:'https://codex-inn.github.io/paiyur-pookies/',width:158,height:158,colorDark:'#160b18',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
+  pookieQrReady=true;
+  qrGeneratorStatus.textContent='Your scannable website QR is ready!';
+}
+document.getElementById('toggleQrGenerator').addEventListener('click',()=>{
+  qrGeneratorPanel.hidden=!qrGeneratorPanel.hidden;
+  if(!qrGeneratorPanel.hidden)buildPookieTargetQr();
+});
+document.getElementById('downloadTargetQr').addEventListener('click',()=>{
+  buildPookieTargetQr();
+  const host=document.getElementById('pookieTargetQr');
+  const canvas=host.querySelector('canvas');
+  const img=host.querySelector('img');
+  const source=canvas?canvas.toDataURL('image/png'):(img?img.src:'');
+  if(!source){qrGeneratorStatus.textContent='QR is not ready yet. Please try again.';return;}
+  const output=document.createElement('canvas');output.width=900;output.height=1040;
+  const ctx=output.getContext('2d');
+  ctx.fillStyle='#1b0d24';ctx.fillRect(0,0,900,1040);
+  ctx.strokeStyle='#ffb6dc';ctx.lineWidth=10;ctx.beginPath();ctx.arc(450,480,410,0,Math.PI*2);ctx.stroke();
+  ctx.strokeStyle='#ffd98b';ctx.lineWidth=5;ctx.beginPath();ctx.arc(450,480,350,0,Math.PI*2);ctx.stroke();
+  ctx.fillStyle='#ffe4a6';ctx.font='bold 78px Georgia';ctx.textAlign='center';ctx.fillText('♛',450,145);
+  ctx.fillStyle='#ffe3a2';ctx.font='bold 42px Arial';ctx.fillText('PAIYUR POOKIES',450,220);
+  const place=(image)=>{
+    ctx.fillStyle='#fff';ctx.fillRect(290,320,320,320);
+    ctx.drawImage(image,310,340,280,280);
+    ctx.fillStyle='#ffd5e8';ctx.font='bold 30px Arial';ctx.fillText('AIM & SCAN',450,725);
+    ctx.fillStyle='#e9c8dc';ctx.font='24px Arial';ctx.fillText('Scan to open our memory website',450,780);
+    const link=document.createElement('a');link.download='paiyur-pookies-target-qr.png';link.href=output.toDataURL('image/png');link.click();
+    qrGeneratorStatus.textContent='Target QR poster downloaded. Print and scan it!';
+  };
+  if(canvas){place(canvas)}else if(img){const image=new Image();image.onload=()=>place(image);image.src=source}
+});
 /* Camera-first QR target challenge. QR detection is optional so unsupported browsers still open the camera. */
 const shootPanel=document.getElementById('shootPanel');
 const targetVideo=document.getElementById('targetVideo');
