@@ -209,7 +209,7 @@ canvas.addEventListener('pointerdown',e=>{drawing=true;canvas.setPointerCapture(
 canvas.addEventListener('pointermove',scratchAt);
 canvas.addEventListener('pointerup',()=>drawing=false);
 canvas.addEventListener('pointercancel',()=>drawing=false);
-photo.onerror=()=>{photo.style.display='none';empty.style.display='block';document.getElementById('galleryStatus').textContent='Image failed to load — check assets folder'};
+photo.onerror=()=>{photo.style.display='none';empty.style.display='block'};
 photo.onload=()=>{photo.style.display='block';empty.style.display='none'};
 photo.style.display='block';empty.style.display='none';
 revealMemory();
