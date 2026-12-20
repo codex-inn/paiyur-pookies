@@ -363,7 +363,7 @@ async function scanWebsiteQR(){
   if(!cameraLoop||!targetDetector||!targetVideo||targetVideo.readyState<2)return;
   try{
     const codes=await targetDetector.detect(targetVideo);
-    targetFound=codes.some(code=>(code.rawValue||'').replace(/\\/$/,'')===WEBSITE_QR_URL.replace(/\\/$/,''));
+    targetFound=codes.some(code=>(code.rawValue||'').replace(/\/$/,'')===WEBSITE_QR_URL.replace(/\/$/,''));
     if(targetFound)shootStatus.textContent='🎯 WEBSITE QR LOCKED! Tap SHOOT!';
   }catch(e){}
   if(cameraLoop)requestAnimationFrame(scanWebsiteQR);
