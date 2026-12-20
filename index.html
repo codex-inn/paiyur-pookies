@@ -92,44 +92,44 @@ let drawing=false, revealed=false, current=-1;
 function setupScratch(){
   const r=canvas.getBoundingClientRect();
   const dpr=Math.max(1,window.devicePixelRatio||1);
-  canvas.width=Math.round(r.width*dpr);
-  canvas.height=Math.round(r.height*dpr);
+  canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);
   ctx.setTransform(dpr,0,0,dpr,0,0);
-  const w=r.width,h=r.height;
-  ctx.globalCompositeOperation='source-over';
-  ctx.clearRect(0,0,w,h);
+  const w=r.width,h=r.height,cx=w/2,cy=h/2;
+  ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,w,h);
 
-  // Minimal, premium scratch surface: no photo, lettering, logo, or mascot.
-  const base=ctx.createLinearGradient(0,0,w,h);
-  base.addColorStop(0,'#24252a');
-  base.addColorStop(.42,'#111318');
-  base.addColorStop(1,'#302126');
-  ctx.fillStyle=base;ctx.fillRect(0,0,w,h);
+  const bg=ctx.createLinearGradient(0,0,w,h);
+  bg.addColorStop(0,'#ff6745');bg.addColorStop(.18,'#c91c1c');bg.addColorStop(.58,'#710b16');bg.addColorStop(1,'#25060d');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+  const aura=ctx.createRadialGradient(cx,cy,8,cx,cy,Math.max(w,h)*.68);
+  aura.addColorStop(0,'rgba(255,190,91,.24)');aura.addColorStop(.58,'rgba(255,65,25,.12)');aura.addColorStop(1,'rgba(20,0,5,.22)');
+  ctx.fillStyle=aura;ctx.fillRect(0,0,w,h);
 
-  const glow=ctx.createRadialGradient(w*.5,h*.42,4,w*.5,h*.42,Math.max(w,h)*.72);
-  glow.addColorStop(0,'rgba(185,126,83,.20)');
-  glow.addColorStop(.55,'rgba(116,55,49,.09)');
-  glow.addColorStop(1,'rgba(0,0,0,.28)');
-  ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+  // Original Paiyur Pookies royal identity: crown, bold lettering and warm gold details.
+  const pad=Math.max(12,Math.min(w,h)*.045);
+  const radius=Math.min(22,w*.045);
+  ctx.strokeStyle='#ffcf70';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(pad,pad,w-pad*2,h-pad*2,radius);ctx.stroke();
+  ctx.strokeStyle='rgba(255,224,157,.75)';ctx.lineWidth=1.2;ctx.beginPath();ctx.roundRect(pad+8,pad+8,w-(pad+8)*2,h-(pad+8)*2,Math.max(8,radius-5));ctx.stroke();
+  const rr=Math.min(w*.205,h*.34);
+  ctx.beginPath();ctx.arc(cx,cy,rr,0,Math.PI*2);ctx.strokeStyle='#ffb83f';ctx.lineWidth=2.5;ctx.shadowColor='#ff7b18';ctx.shadowBlur=14;ctx.stroke();ctx.shadowBlur=0;
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.font='900 '+Math.max(27,Math.min(45,w*.105))+'px Georgia,serif';
+  ctx.fillStyle='#ffe8bd';ctx.shadowColor='#ff8b2c';ctx.shadowBlur=12;ctx.fillText('♛',cx,cy-rr*.56);ctx.shadowBlur=0;
+  ctx.font='900 '+Math.max(24,Math.min(38,w*.105))+'px Georgia,serif';
+  ctx.lineWidth=2;ctx.strokeStyle='#5b0710';ctx.strokeText('PAIYUR',cx,cy-5);
+  ctx.fillStyle='#fff3d9';ctx.fillText('PAIYUR',cx,cy-5);
+  ctx.font='italic 900 '+Math.max(21,Math.min(34,w*.09))+'px Georgia,serif';
+  ctx.lineWidth=1.5;ctx.strokeStyle='#ffb45a';ctx.strokeText('POOKIES',cx,cy+rr*.42);
+  ctx.fillStyle='#ff4935';ctx.fillText('POOKIES',cx,cy+rr*.42);
+  ctx.font='bold '+Math.max(9,Math.min(13,w*.032))+'px Arial,sans-serif';
+  ctx.fillStyle='#fff1d8';ctx.fillText('✦  RUB TO UNLOCK THE MEMORY  ✦',cx,cy+rr*.88);
 
-  // Fine brushed-metal grain, kept subtle so it does not compete with the reveal.
-  for(let y=0;y<h;y+=3){
-    ctx.fillStyle=(y%9===0)?'rgba(255,255,255,.025)':'rgba(0,0,0,.035)';
-    ctx.fillRect(0,y,w,1);
+  // Sparse ember flecks and diamond accents.
+  for(let i=0;i<28;i++){
+    const x=pad+Math.random()*(w-pad*2),y=pad+Math.random()*(h-pad*2),rad=1+Math.random()*2.2;
+    ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.fillStyle='rgba(255,204,105,'+(0.28+Math.random()*.55)+')';ctx.fill();
   }
-
-  const inset=Math.max(12,Math.min(w,h)*.045);
-  ctx.strokeStyle='rgba(211,171,125,.78)';ctx.lineWidth=1.2;
-  ctx.strokeRect(inset,inset,w-inset*2,h-inset*2);
-  ctx.strokeStyle='rgba(255,255,255,.10)';ctx.lineWidth=1;
-  ctx.strokeRect(inset+5,inset+5,w-(inset+5)*2,h-(inset+5)*2);
-
-  // Small corner details create a refined, understated frame.
-  const len=Math.min(24,w*.08,h*.12);
-  ctx.strokeStyle='rgba(224,184,137,.9)';ctx.lineWidth=2;
-  [[inset,inset,1,1],[w-inset,inset,-1,1],[inset,h-inset,1,-1],[w-inset,h-inset,-1,-1]].forEach(([x,y,dx,dy])=>{
-    ctx.beginPath();ctx.moveTo(x+dx*len,y);ctx.lineTo(x,y);ctx.lineTo(x,y+dy*len);ctx.stroke();
-  });
+  ctx.fillStyle='#ffd477';
+  [[cx,cy-rr-13],[cx,cy+rr+13],[pad+18,cy],[w-pad-18,cy]].forEach(([x,y])=>{ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/4);ctx.fillRect(-4,-4,8,8);ctx.restore()});
   ctx.globalCompositeOperation='destination-out';
   canvas.style.display='block';canvas.style.opacity='1';canvas.style.transition='';
   revealed=false;
