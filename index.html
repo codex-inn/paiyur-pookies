@@ -124,6 +124,9 @@ body:after{background:linear-gradient(180deg,rgba(15,7,22,.5),rgba(14,7,20,.75))
 
 /* QR match celebration and memory unlock */
 .memory-congrats{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:radial-gradient(circle at 50% 35%,#6b245bdf,#100817f5 72%);backdrop-filter:blur(9px)}
+
+.memory-reveal-button{display:block!important;width:min(100%,420px);margin:28px auto 32px;padding:17px 24px;border:2px solid #ffd477;border-radius:999px;background:linear-gradient(135deg,#ffb34f 0%,#e51e28 42%,#8d0712 100%);color:#fff7df;font:italic 900 clamp(19px,5vw,25px) Georgia,serif;letter-spacing:.02em;text-shadow:0 2px 3px #65030a,0 0 12px #ffd47788;box-shadow:0 0 0 4px #7d111b88,0 0 25px #ff9d2e99,inset 0 2px 8px #fff3b766;}
+.memory-reveal-button:active{transform:scale(.98);}
 </style>
 </head>
 <body>
@@ -158,7 +161,7 @@ body:after{background:linear-gradient(180deg,rgba(15,7,22,.5),rgba(14,7,20,.75))
     <p class="memory-message" id="memoryMessage" style="display:none">Some moments become memories, some friends become family. Every smile, every laugh and every little adventure will stay with us. ❤️</p>
   </section>
   <p class="hint" id="scratchHint" style="display:none">✧ SCRATCH TO REVEAL YOUR RANDOM PAIYUR MEMORY ✧</p>
-  <button id="generateMemory" type="button" style="display:none;margin:24px auto" onclick="revealMemory()">👑 Reveal Memory 💖</button>
+  <button id="generateMemory" class="memory-reveal-button" type="button" onclick="revealMemory()">👑 Reveal a Memory 💖</button>
   <section class="memory-categories" aria-label="Memory themes">
     <div><span>▧</span><small>Memories</small></div><i></i>
     <div><span>♧</span><small>Friendship</small></div><i></i>
