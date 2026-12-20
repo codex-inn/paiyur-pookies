@@ -121,6 +121,32 @@ body:after{background:linear-gradient(180deg,rgba(15,7,22,.5),rgba(14,7,20,.75))
 .royal-divider{color:#ffc5df;text-shadow:0 0 12px #d76ba7}.royal-divider i{background:linear-gradient(90deg,transparent,#e6a4c9,transparent)}
 @media(prefers-reduced-motion:reduce){.brand-crown-top{animation:none}}
 
+
+/* QR target mini-game */
+.shoot-panel{position:relative;z-index:8;width:min(100%,490px);margin:0 auto 28px;padding:3px;border:1px solid #f2a6d0;border-radius:25px;background:linear-gradient(135deg,#e879ad,#633a75,#f6b6d7);box-shadow:0 0 26px #e879ad66,0 20px 55px #0009}
+.shoot-panel[hidden]{display:none}
+.shoot-panel-inner{padding:18px 14px 16px;border-radius:22px;background:linear-gradient(145deg,#26132f,#120c1d)}
+.shoot-heading{color:#ffd9eb;font:800 16px Georgia,serif;letter-spacing:.12em;text-shadow:0 0 12px #e879ad}
+.shoot-copy{color:#f2d7e8;font:13px/1.6 Arial,sans-serif}
+.camera-frame{position:relative;overflow:hidden;width:100%;aspect-ratio:4/3;border:2px solid #e99ac6;border-radius:17px;background:#09060d;box-shadow:0 0 18px #e879ad55}
+.camera-frame video{display:block;width:100%;height:100%;object-fit:cover}
+.aim-reticle{position:absolute;left:50%;top:50%;width:clamp(100px,30vw,150px);aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid #ffb6dc;border-radius:50%;box-shadow:0 0 0 999px #09030a35,0 0 18px #ff8bc9,inset 0 0 18px #ff8bc955;pointer-events:none}
+.aim-reticle:before,.aim-reticle:after{content:"";position:absolute;background:#ffb6dc;box-shadow:0 0 8px #ff8bc9}
+.aim-reticle:before{width:2px;height:145%;left:calc(50% - 1px);top:-22.5%}
+.aim-reticle:after{height:2px;width:145%;top:calc(50% - 1px);left:-22.5%}
+.aim-reticle i{position:absolute;inset:25%;border:1px solid #fff0f8;border-radius:50%}
+.aim-reticle b{position:absolute;width:8px;height:8px;left:calc(50% - 4px);top:calc(50% - 4px);border-radius:50%;background:#fff;box-shadow:0 0 12px 4px #ff7fbe}
+.target-scan-line{position:absolute;left:7%;right:7%;top:8%;height:2px;background:#ff9bce;box-shadow:0 0 12px 4px #ff66b2;opacity:.8;animation:targetSweep 2.2s ease-in-out infinite alternate;pointer-events:none}
+@keyframes targetSweep{to{top:91%}}
+.shoot-status{min-height:22px;color:#ffe0f0;font:700 13px Arial,sans-serif}
+.shoot-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.shoot-actions button{margin:5px 0}
+.shoot-actions #shootButton{background:linear-gradient(100deg,#e879ad,#a74d9b);border:1px solid #ffd0e5}
+.shoot-actions #shootButton:disabled{opacity:.45}
+.shoot-actions .shoot-cancel{background:#463047;box-shadow:none}
+.shoot-note{display:block;color:#cdaec5;font:10px/1.5 Arial,sans-serif;margin-top:8px}
+@media(prefers-reduced-motion:reduce){.target-scan-line{animation:none}}
+
 </style>
 </head>
 <body>
@@ -134,7 +160,26 @@ body:after{background:linear-gradient(180deg,rgba(15,7,22,.5),rgba(14,7,20,.75))
     <div class="memory-plaque"><span class="camera-icon">▣</span><strong><b id="memoryTotal">50</b> MEMORIES</strong><small>· ONE PAIYUR FAMILY ·</small></div>
   </section>
 
-  <button id="generateMemory" type="button">👑 Reveal a Memory 💖</button>
+  <button id="generateMemory" type="button">🎯 Start Shooting Challenge</button>
+
+  <section class="shoot-panel" id="shootPanel" hidden aria-label="Pookie shooting challenge">
+    <div class="shoot-panel-inner">
+      <div class="shoot-heading">🎯 P O O K I E S &nbsp; T A R G E T</div>
+      <p class="shoot-copy">Point your camera at the special Paiyur target QR, then tap SHOOT!</p>
+      <div class="camera-frame">
+        <video id="targetVideo" autoplay playsinline muted></video>
+        <div class="aim-reticle" aria-hidden="true"><i></i><b></b></div>
+        <div class="target-scan-line"></div>
+      </div>
+      <p id="shootStatus" class="shoot-status" role="status">Opening camera…</p>
+      <div class="shoot-actions">
+        <button id="shootButton" type="button" disabled>🎯 SHOOT TARGET</button>
+        <button id="closeShoot" type="button" class="shoot-cancel">Cancel</button>
+      </div>
+      <small class="shoot-note">Camera stays on this page. Only the QR text is checked; no photo or video is saved.</small>
+    </div>
+  </section>
+
   <section class="card-wrap" id="memoryCard" aria-label="Scratch card memory" style="display:none">
     <div class="photo-stage" id="stage">
       <img id="memoryPhoto" src="assets/paiyur-fire-team-bg.webp" alt="Paiyur Pookies team poster memory" style="display:block">
@@ -270,7 +315,69 @@ canvas.addEventListener('pointercancel',()=>drawing=false);
 photo.onerror=()=>{photo.style.display='none';empty.style.display='block'};
 photo.onload=()=>{photo.style.display='block';empty.style.display='none'};
 photo.style.display='none';empty.style.display='none';
-document.getElementById('generateMemory').addEventListener('click',revealMemory);
+
+/* Second QR target token. Print a QR code containing this exact text. */
+const POOKIE_TARGET_CODE='PAIYUR-POOKIES-TARGET-2026';
+const shootPanel=document.getElementById('shootPanel');
+const targetVideo=document.getElementById('targetVideo');
+const shootStatus=document.getElementById('shootStatus');
+const shootButton=document.getElementById('shootButton');
+let targetStream=null,targetDetector=null,lastTargetValue='',cameraLoop=false;
+async function openShootChallenge(){
+  shootPanel.hidden=false;
+  shootStatus.textContent='Opening camera… allow camera access if asked.';
+  shootButton.disabled=true;
+  document.getElementById('generateMemory').style.display='none';
+  if(!('BarcodeDetector' in window)){
+    shootStatus.textContent='QR scanning is not supported in this browser. Please open this page in Chrome on Android.';
+    return;
+  }
+  try{
+    targetDetector=new BarcodeDetector({formats:['qr_code']});
+    targetStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+    targetVideo.srcObject=targetStream;
+    await targetVideo.play();
+    cameraLoop=true;shootButton.disabled=false;
+    shootStatus.textContent='Aim at the special target QR, then tap SHOOT!';
+    scanTargetFrames();
+  }catch(err){
+    shootStatus.textContent=err&&err.name==='NotAllowedError'?'Camera permission was blocked. Allow camera access in browser settings and try again.':'Could not open the camera. Use HTTPS and allow camera access.';
+    shootButton.disabled=true;
+  }
+}
+async function scanTargetFrames(){
+  while(cameraLoop&&targetDetector&&targetVideo.readyState>=2){
+    try{
+      const codes=await targetDetector.detect(targetVideo);
+      if(codes.length)lastTargetValue=codes[0].rawValue||'';
+    }catch(e){}
+    await new Promise(resolve=>requestAnimationFrame(resolve));
+  }
+  if(cameraLoop)requestAnimationFrame(scanTargetFrames);
+}
+function closeShootChallenge(){
+  cameraLoop=false;
+  if(targetStream){targetStream.getTracks().forEach(track=>track.stop());targetStream=null;}
+  targetVideo.srcObject=null;shootPanel.hidden=true;
+  document.getElementById('generateMemory').style.display='block';
+}
+function shootAtTarget(){
+  if(lastTargetValue===POOKIE_TARGET_CODE){
+    shootStatus.textContent='🎯 TARGET MATCHED! MEMORY UNLOCKED!';
+    closeShootChallenge();
+    revealMemory();
+  }else if(lastTargetValue){
+    shootStatus.textContent='Wrong target! Find the Paiyur Pookies target QR. 😜';
+    if('vibrate' in navigator){try{navigator.vibrate(100);}catch(e){}}
+  }else{
+    shootStatus.textContent='Aim directly at the target QR and try SHOOT again.';
+  }
+}
+document.getElementById('generateMemory').addEventListener('click',openShootChallenge);
+shootButton.addEventListener('click',shootAtTarget);
+document.getElementById('closeShoot').addEventListener('click',closeShootChallenge);
+window.addEventListener('pagehide',()=>{cameraLoop=false;if(targetStream)targetStream.getTracks().forEach(track=>track.stop());});
+
 
 </script>
 </body>
