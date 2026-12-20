@@ -73,7 +73,7 @@ footer{margin-top:38px;color:#bd7772;font:10px Arial,sans-serif;letter-spacing:.
       <canvas id="scratch" aria-label="Scratch this card"></canvas>
       <div id="celebration" aria-hidden="true"></div>
     </div>
-    <div class="caption">
+    <div class="caption" id="memoryCaption" style="display:none">
       <strong id="caption">A surprise is waiting for you</strong>
       <small id="date">PAIYUR · RAWE 2026</small>
     </div>
@@ -141,6 +141,7 @@ function revealMemory(){
   current=n;const m=memories[n];
   photo.src=m.src;photo.style.display='block';empty.style.display='none';
   document.getElementById('caption').textContent=m.caption||'A beautiful Paiyur memory';
+  document.getElementById('memoryCaption').style.display='none';
   document.getElementById('date').textContent=m.date||'PAIYUR · RAWE 2026';
   setupScratch();
 }
@@ -166,7 +167,7 @@ function scratchAt(e){
   for(let i=3;i<pixels.length;i+=32){total++;if(pixels[i]<20)clear++}
   if(total&&clear/total>.48){
     revealed=true;fireCelebration();canvas.style.transition='opacity .35s';canvas.style.opacity='0';
-    setTimeout(()=>{canvas.style.display='none'},360);
+    setTimeout(()=>{canvas.style.display='none';document.getElementById('memoryCaption').style.display='block'},360);
   }
 }
 canvas.addEventListener('pointerdown',e=>{drawing=true;canvas.setPointerCapture(e.pointerId);scratchAt(e)});
