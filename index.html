@@ -9,7 +9,9 @@
 <style>
 :root{color-scheme:dark;--bg:#100607;--panel:#21090b;--gold:#ffb0a0;--cream:#fff1ed;--muted:#d8b9b5;--line:#c72b27}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% -10%,#b51b17 0,#571014 34%,#1b080b 72%,#080506 100%);display:flex;justify-content:center}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:linear-gradient(180deg,rgba(12,3,5,.70),rgba(20,3,6,.84)),url('assets/paiyur-pookies-fire-bg.jpg') center 18%/cover fixed,radial-gradient(ellipse at 50% -10%,#b51b17 0,#571014 34%,#1b080b 72%,#080506 100%);display:flex;justify-content:center;position:relative}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 10%,rgba(255,40,24,.20),transparent 55%),linear-gradient(90deg,rgba(0,0,0,.22),transparent 45%,rgba(0,0,0,.22));z-index:0}
+main{position:relative;z-index:1}
 main{width:min(100%,760px);padding:30px 18px 48px;text-align:center}
 .brand{font:600 10px/1.5 Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
 h1{font-size:clamp(42px,10vw,70px);line-height:.98;margin:17px 0 12px;font-weight:500;letter-spacing:-.04em}
@@ -17,7 +19,7 @@ h1 span{color:#ff3029;font-style:italic;text-shadow:0 0 22px #ff241c88}
 .intro{color:var(--muted);font:14px/1.75 Arial,sans-serif;max-width:500px;margin:0 auto 23px}
 .badge{display:inline-block;border:1px solid #ff6255;border-radius:99px;padding:8px 14px;color:#ffd2c9;background:#3b090c;font:10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;margin-bottom:17px}
 .card-wrap{position:relative;margin:0 auto;width:min(100%,490px);padding:11px;border:1px solid #f04436;border-radius:22px;background:linear-gradient(145deg,#4a1113,#160709);box-shadow:0 24px 70px #000b,0 0 28px #d51e1e33}
-.photo-stage{height:clamp(330px,92vw,470px);max-height:470px;position:relative;overflow:hidden;border-radius:15px;background:radial-gradient(circle at 50% 25%,#761a19,#310b10 62%,#120609);display:grid;place-items:center}
+.photo-stage{height:clamp(330px,92vw,470px);max-height:470px;position:relative;overflow:hidden;border-radius:15px;background:#21080d;display:grid;place-items:center;box-shadow:inset 0 0 35px #ff261c44}
 #memoryPhoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
 .empty{position:relative;z-index:1;padding:28px;max-width:360px}
 .empty .icon{font-size:45px;color:var(--gold)}
@@ -51,8 +53,8 @@ footer{margin-top:38px;color:#bd7772;font:10px Arial,sans-serif;letter-spacing:.
 
   <section class="card-wrap" aria-label="Scratch card memory">
     <div class="photo-stage" id="stage">
-      <img id="memoryPhoto" alt="A memory from the Paiyur RAWE team">
-      <div class="empty" id="empty">
+      <img id="memoryPhoto" src="assets/paiyur-pookies-fire-bg.jpg" alt="Paiyur Pookies team poster memory" style="display:block">
+      <div class="empty" id="empty" style="display:none">
         <div class="icon">✦</div>
         <h2>Our memories are getting ready</h2>
         <p>The Paiyur Pookies experience is open! The photo collection will be added soon. Come back to scratch and discover a surprise memory.</p>
@@ -130,6 +132,7 @@ canvas.addEventListener('pointermove',scratchAt);
 canvas.addEventListener('pointerup',()=>drawing=false);
 canvas.addEventListener('pointercancel',()=>drawing=false);
 document.getElementById('another').addEventListener('click',()=>{if(memories.length)revealMemory()});
+photo.style.display='block';empty.style.display='none';
 setupScratch();
 
 const qrTarget='https://codex-inn.github.io/paiyur-pookies/';
