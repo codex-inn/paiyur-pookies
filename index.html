@@ -62,7 +62,8 @@ footer{margin-top:38px;color:#bd7772;font:10px Arial,sans-serif;letter-spacing:.
     <p class="intro">Scratch the card to reveal a surprise moment from our Paiyur journey. Every reveal is a memory. 🔥</p>
   </section>
 
-  <section class="card-wrap" aria-label="Scratch card memory">
+  <button id="generateMemory" type="button">✨ Generate a memory</button>
+  <section class="card-wrap" id="memoryCard" aria-label="Scratch card memory" style="display:none">
     <div class="photo-stage" id="stage">
       <img id="memoryPhoto" src="assets/paiyur-fire-team-bg.webp" alt="Paiyur Pookies team poster memory" style="display:block">
       <div class="empty" id="empty" style="display:none">
@@ -78,7 +79,7 @@ footer{margin-top:38px;color:#bd7772;font:10px Arial,sans-serif;letter-spacing:.
       <small id="date">PAIYUR · RAWE 2026</small>
     </div>
   </section>
-  <p class="hint">✧ SCRATCH TO REVEAL A RANDOM MEMORY · EACH CARD IS A SURPRISE ✧</p>
+  <p class="hint" id="scratchHint" style="display:none">✧ SCRATCH TO REVEAL YOUR RANDOM PAIYUR MEMORY ✧</p>
   <footer>MADE WITH ❤️ FOR THE PAIYUR RAWE FAMILY</footer>
 </main><script>
 const memories=[{src:'assets/memory-01.webp',caption:"Attendance: 100%. Sleep schedule: missing. 😂📸",date:"02 Oct 2026"},{src:'assets/memory-02.webp',caption:"One team, unlimited comedy scenes. 🤣🔥",date:"02 Oct 2026"},{src:'assets/memory-03.webp',caption:"Serious faces, unserious memories. 😎😂",date:"15 Oct 2026"},{src:'assets/memory-04.webp',caption:"RAWE fieldwork or a movie shooting? 🎬🌾",date:"16 Oct 2026"},{src:'assets/memory-05.webp',caption:"Proof that our gang can never stay normal. 🤪👑",date:"21 Oct 2026"},{src:'assets/memory-06.webp',caption:"Camera caught us before we could act decent. 📸😂",date:"26 Oct 2026"},{src:'assets/memory-07.webp',caption:"Teamwork makes the dream work… and the jokes louder. 🤝🤣",date:"26 Oct 2026"},{src:'assets/memory-08.webp',caption:"Too many legends in one frame. ⭐😎",date:"26 Oct 2026"},{src:'assets/memory-09.webp',caption:"Professional outside, Pookies inside. 🕴️😂",date:"26 Oct 2026"},{src:'assets/memory-10.webp',caption:"Field visit completed. Nonsense level: excellent. 🌱🤣",date:"26 Oct 2026"},{src:'assets/memory-11.webp',caption:"Some came to learn, everyone came to laugh. 😂🌾",date:"26 Oct 2026"},{src:'assets/memory-12.webp',caption:"Group photo: 10% posing, 90% confusion. 📸🤔",date:"26 Oct 2026"},{src:'assets/memory-13.webp',caption:"Memories loading… dignity not found. 😭😂",date:"26 Oct 2026"},{src:'assets/memory-14.webp',caption:"RAWE days, full-time fun. 🔥🎉",date:"26 Oct 2026"},{src:'assets/memory-15.webp',caption:"Even the camera needed a break from us. 📷🤣",date:"26 Oct 2026"},{src:'assets/memory-16.webp',caption:"Squad goals with a little extra chaos. 👑🤪",date:"26 Oct 2026"},{src:'assets/memory-17.webp',caption:"Good friends, great memories, zero silence. ❤️😂",date:"26 Oct 2026"},{src:'assets/memory-18.webp',caption:"One frame, a hundred inside jokes. 🤣✨",date:"26 Oct 2026"},{src:'assets/memory-19.webp',caption:"Looking like a team, behaving like a circus. 🎪😎",date:"28 Oct 2026"},{src:'assets/memory-20.webp',caption:"Best part of the trip? This crazy company. 🚌❤️",date:"28 Oct 2026"},{src:'assets/memory-21.webp',caption:"Work hard, laugh harder. 🌾😂",date:"13 Nov 2026"},{src:'assets/memory-22.webp',caption:"Someone said ‘be natural’… and this happened. 🤣📸",date:"14 Nov 2026"},{src:'assets/memory-23.webp',caption:"Too iconic to be a normal group photo. 👑🔥",date:"19 Nov 2026"},{src:'assets/memory-24.webp',caption:"RAWE report: friendship levels outstanding. 📝❤️",date:"19 Nov 2026"},{src:'assets/memory-25.webp',caption:"Faces say formal. Vibes say festival. 🎉😎",date:"19 Nov 2026"},{src:'assets/memory-26.webp',caption:"Another day, another legendary Pookies moment. ✨😂",date:"19 Nov 2026"},{src:'assets/memory-27.webp',caption:"Serious memories made by unserious people. 🤭📸",date:"26 Nov 2026"},{src:'assets/memory-28.webp',caption:"Squad assembled. Common sense disconnected. 🤣⚡",date:"04 Dec 2026"},{src:'assets/memory-29.webp',caption:"Not just classmates — certified memory makers. ❤️👑",date:"04 Dec 2026"},{src:'assets/memory-30.webp',caption:"One journey, countless reasons to smile. 😊🔥",date:"05 Dec 2026"},{src:'assets/memory-31.webp',caption:"Behind every good photo is someone shouting ‘one more!’ 📸😂",date:"12 Dec 2026"},{src:'assets/memory-32.webp',caption:"Team Paiyur: powered by friendship and snacks. 🍪🤣",date:"15 Dec 2026"},{src:'assets/memory-33.webp',caption:"Even our candid moments deserve an award. 🏆😆",date:"15 Dec 2026"},{src:'assets/memory-34.webp',caption:"Memories so good, the group chat can't handle them. 💬🔥",date:"16 Dec 2026"},{src:'assets/memory-35.webp',caption:"Officially a team, unofficially a comedy club. 🎭😂",date:"16 Dec 2026"},{src:'assets/memory-36.webp',caption:"Forever young, forever Pookies. ❤️👑",date:"16 Dec 2026"},{src:'assets/memory-37.webp',caption:"Fieldwork outside, friendship everywhere. 🌱🤝",date:"03 Oct 2026"},{src:'assets/memory-38.webp',caption:"Smile now, roast each other later. 😁🤣",date:"16 Oct 2026"},{src:'assets/memory-39.webp',caption:"Just a little proof that we had the best time. 📸✨",date:"21 Oct 2026"},{src:'assets/memory-40.webp',caption:"Legends don't pose. They create memories. 😎🔥",date:"26 Oct 2026"},{src:'assets/memory-41.webp',caption:"One photo, full battery of laughter. 🔋😂",date:"26 Oct 2026"},{src:'assets/memory-42.webp',caption:"Good vibes were the actual project outcome. 🌟🌾",date:"02 Nov 2026"},{src:'assets/memory-43.webp',caption:"Team photo approved by the Department of Fun. 📝🤣",date:"25 Nov 2026"},{src:'assets/memory-44.webp',caption:"These memories deserve their own attendance sheet. ✅❤️",date:"PAIYUR · RAWE 2026"},{src:'assets/memory-45.webp',caption:"Different personalities, one Paiyur family. 👑🤝",date:"PAIYUR · RAWE 2026"},{src:'assets/memory-46.webp',caption:"Still friends after all those group assignments. That's talent. 😂📚",date:"PAIYUR · RAWE 2026"},{src:'assets/memory-47.webp',caption:"Too much friendship for one camera roll. 📸❤️",date:"PAIYUR · RAWE 2026"},{src:'assets/memory-48.webp',caption:"Every Pookie has a story. This one is priceless. ✨😄",date:"PAIYUR · RAWE 2026"},{src:'assets/memory-49.webp',caption:"From first hello to forever memories. 🥹🔥",date:"PAIYUR · RAWE 2026"},{src:'assets/memory-50.webp',caption:"Paiyur Pookies: no retakes for these memories. 👑📷",date:"PAIYUR · RAWE 2026"}];
@@ -143,6 +144,10 @@ function revealMemory(){
   document.getElementById('caption').textContent=m.caption||'A beautiful Paiyur memory';
   document.getElementById('memoryCaption').style.display='none';
   document.getElementById('date').textContent=m.date||'PAIYUR · RAWE 2026';
+  document.getElementById('memoryCard').style.display='block';
+  document.getElementById('scratchHint').style.display='block';
+  document.getElementById('memoryCaption').style.display='none';
+  document.getElementById('generateMemory').textContent='✨ Generate another memory';
   setupScratch();
 }
 function fireCelebration(){
@@ -176,8 +181,8 @@ canvas.addEventListener('pointerup',()=>drawing=false);
 canvas.addEventListener('pointercancel',()=>drawing=false);
 photo.onerror=()=>{photo.style.display='none';empty.style.display='block'};
 photo.onload=()=>{photo.style.display='block';empty.style.display='none'};
-photo.style.display='block';empty.style.display='none';
-revealMemory();
+photo.style.display='none';empty.style.display='none';
+document.getElementById('generateMemory').addEventListener('click',revealMemory);
 
 </script>
 </body>
