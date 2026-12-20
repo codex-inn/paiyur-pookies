@@ -14,11 +14,15 @@ body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,'Times New
 body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 10%,rgba(255,40,24,.20),transparent 55%),linear-gradient(90deg,rgba(0,0,0,.22),transparent 45%,rgba(0,0,0,.22));z-index:0}
 main{position:relative;z-index:1}
 main{width:min(100%,900px);padding:30px 18px 48px;text-align:center}
-.crown{display:block;font-size:clamp(32px,7vw,54px);line-height:1;margin:3px auto 7px;filter:drop-shadow(0 0 12px #ffb52e);animation:crownGlow 1.8s ease-in-out infinite alternate}
+.brand-crest{position:relative;width:min(100%,680px);margin:5px auto 16px;padding:19px 12px 15px;isolation:isolate}
+.brand-crest:before{content:"";position:absolute;inset:12% 8% 0;border-radius:50%;background:radial-gradient(ellipse,rgba(255,87,22,.34),rgba(177,12,15,.12) 48%,transparent 72%);filter:blur(17px);z-index:-1;animation:crestAura 2.4s ease-in-out infinite alternate}
+.brand-crest:after{content:"";position:absolute;left:16%;right:16%;bottom:4px;height:1px;background:linear-gradient(90deg,transparent,#ffb45e, #ff3c20,#ffb45e,transparent);box-shadow:0 0 13px 3px #ff4a1c88}
+.crown{display:block;font-size:clamp(48px,9vw,76px);line-height:.9;margin:0 auto 9px;color:#ffe5a0;filter:drop-shadow(0 0 8px #ff7b16) drop-shadow(0 0 20px #ff2b13);animation:crownGlow 1.8s ease-in-out infinite alternate}
+@keyframes crestAura{from{opacity:.55;transform:scale(.92)}to{opacity:1;transform:scale(1.08)}}
 @keyframes crownGlow{from{transform:rotate(-5deg) scale(1);filter:drop-shadow(0 0 6px #ff6b22)}to{transform:rotate(5deg) scale(1.12);filter:drop-shadow(0 0 18px #ffd36b)}}
 .brand{font:600 10px/1.5 Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
-h1{font-family:"Bowlby One SC","Arial Black",sans-serif;font-size:clamp(42px,10vw,82px);line-height:.98;margin:8px 0 13px;font-weight:400;letter-spacing:.015em;text-transform:uppercase;text-shadow:0 5px 0 #570b10,0 0 22px #ff382b99;-webkit-text-stroke:1px #fff0e7}
-h1 span{display:inline-block;color:#ff3029;font-family:"Permanent Marker","Bowlby One SC",cursive;font-style:normal;text-shadow:3px 4px 0 #5b080b,0 0 24px #ff241c;-webkit-text-stroke:0}
+h1{font-family:"Bowlby One SC","Arial Black",sans-serif;font-size:clamp(42px,10vw,82px);line-height:.98;margin:8px 0 13px;font-weight:400;letter-spacing:.015em;text-transform:uppercase;text-shadow:0 4px 0 #570b10,0 0 10px #ffb45e,0 0 28px #ff382bcc;-webkit-text-stroke:1.2px #fff0e7;filter:drop-shadow(0 8px 13px #210307)}
+h1 span{display:inline-block;color:#ff3029;font-family:"Permanent Marker","Bowlby One SC",cursive;font-style:normal;text-shadow:2px 3px 0 #5b080b,0 0 10px #ffb15b,0 0 28px #ff241c;-webkit-text-stroke:0}
 .intro{color:var(--muted);font:14px/1.75 Arial,sans-serif;max-width:500px;margin:0 auto 23px}
 .badge{display:inline-block;border:1px solid #ff6255;border-radius:99px;padding:8px 14px;color:#ffd2c9;background:#3b090c;font:10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;margin-bottom:17px}
 .card-wrap{position:relative;margin:0 auto;width:min(100%,490px);padding:11px;border:1px solid #f04436;border-radius:22px;background:linear-gradient(145deg,#4a1113,#160709);box-shadow:0 24px 70px #000b,0 0 28px #d51e1e33}
@@ -55,8 +59,10 @@ footer{margin-top:38px;color:#bd7772;font:10px Arial,sans-serif;letter-spacing:.
 <body>
 <main>
   <div class="brand">TAMIL NADU AGRICULTURAL UNIVERSITY · RAWE 2026</div>
-  <div class="crown" aria-label="King crown">👑</div>
-  <h1>PAIYUR <span>POOKIES</span></h1>
+  <header class="brand-crest" aria-label="Paiyur Pookies royal fire logo">
+    <div class="crown" aria-label="King crown">♛</div>
+    <h1>PAIYUR <span>POOKIES</span></h1>
+  </header>
   <div class="badge">THE FIRE OF PAIYUR MEMORIES</div>
   <p class="intro">THE KINGDOM OF MEMORIES 👑 One scratch unlocks a Paiyur moment. Rub to reveal the photo and celebrate our journey in fire mode! 🔥</p>
 
