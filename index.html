@@ -124,46 +124,6 @@ body:after{background:linear-gradient(180deg,rgba(15,7,22,.5),rgba(14,7,20,.75))
 
 /* QR match celebration and memory unlock */
 .memory-congrats{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:radial-gradient(circle at 50% 35%,#6b245bdf,#100817f5 72%);backdrop-filter:blur(9px)}
-.memory-congrats[hidden]{display:none}
-.congrats-card{position:relative;overflow:hidden;width:min(100%,480px);padding:30px 20px 26px;border:2px solid #ffb8dc;border-radius:28px;text-align:center;background:linear-gradient(150deg,#35143d,#1a1028 58%,#4b1d46);box-shadow:0 0 22px #ff7fbe99,0 0 65px #b84d9c66,inset 0 0 30px #ffb5df18;animation:congratsPop .65s cubic-bezier(.2,.9,.25,1.2) both}
-.congrats-card:before{content:"";position:absolute;inset:8px;border:1px solid #f5b6d6a8;border-radius:21px;pointer-events:none}
-.congrats-crown{font-size:54px;line-height:1.1;color:#ffe49a;text-shadow:0 0 16px #ffd36b,0 0 32px #e879ad;animation:crownPulse 1.4s ease-in-out infinite alternate}
-.congrats-kicker{margin:12px 0;color:#ffd4e9;font:800 11px Arial,sans-serif;letter-spacing:.16em}
-.congrats-card h2{margin:8px 0;color:#fff1f8;font:900 clamp(27px,7vw,42px)/1.08 Georgia,serif;text-shadow:0 0 12px #ff82c4,0 0 26px #e879ad;letter-spacing:.03em}
-.congrats-glow{font-size:36px;margin:7px 0;filter:drop-shadow(0 0 12px #ff8acb)}
-.congrats-main{margin:8px 0 3px;color:#f6c8e0;font:800 14px Arial,sans-serif;letter-spacing:.2em}
-.congrats-memory{margin:4px 0 12px;color:#ffe3a2;font:900 clamp(20px,5vw,29px)/1.2 Georgia,serif;text-shadow:0 0 14px #e5a34d;letter-spacing:.035em}
-.congrats-small{color:#e9c8dc;font:13px/1.5 Arial,sans-serif}
-.congrats-card button{position:relative;z-index:1;margin:15px 0 0;padding:14px 20px;border:1px solid #ffe3ef;border-radius:999px;color:#32132f;background:linear-gradient(100deg,#ffd5e8,#ff9ccc,#ffe4a6);font:900 13px Arial,sans-serif;letter-spacing:.04em;box-shadow:0 0 22px #ff9ccc99;cursor:pointer;animation:buttonGlow 1.5s ease-in-out infinite alternate}
-@keyframes congratsPop{from{opacity:0;transform:translateY(22px) scale(.88)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes crownPulse{to{transform:scale(1.1);filter:brightness(1.25)}}
-@keyframes buttonGlow{to{box-shadow:0 0 30px #ffb6dc,0 0 48px #e879ad88}}
-@media(prefers-reduced-motion:reduce){.congrats-card,.congrats-crown,.congrats-card button{animation:none}}
-/* QR target mini-game */
-.shoot-panel{position:relative;z-index:8;width:min(100%,490px);margin:0 auto 28px;padding:3px;border:1px solid #f2a6d0;border-radius:25px;background:linear-gradient(135deg,#e879ad,#633a75,#f6b6d7);box-shadow:0 0 26px #e879ad66,0 20px 55px #0009}
-.shoot-panel[hidden]{display:none}
-.shoot-panel-inner{padding:18px 14px 16px;border-radius:22px;background:linear-gradient(145deg,#26132f,#120c1d)}
-.shoot-heading{color:#ffd9eb;font:800 16px Georgia,serif;letter-spacing:.12em;text-shadow:0 0 12px #e879ad}
-.shoot-copy{color:#f2d7e8;font:13px/1.6 Arial,sans-serif}
-.camera-frame{position:relative;overflow:hidden;width:100%;aspect-ratio:4/3;border:2px solid #e99ac6;border-radius:17px;background:#09060d;box-shadow:0 0 18px #e879ad55}
-.camera-frame video{display:block;width:100%;height:100%;object-fit:cover}
-.aim-reticle{position:absolute;left:50%;top:50%;width:clamp(100px,30vw,150px);aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid #ffb6dc;border-radius:50%;box-shadow:0 0 0 999px #09030a35,0 0 18px #ff8bc9,inset 0 0 18px #ff8bc955;pointer-events:none}
-.aim-reticle:before,.aim-reticle:after{content:"";position:absolute;background:#ffb6dc;box-shadow:0 0 8px #ff8bc9}
-.aim-reticle:before{width:2px;height:145%;left:calc(50% - 1px);top:-22.5%}
-.aim-reticle:after{height:2px;width:145%;top:calc(50% - 1px);left:-22.5%}
-.aim-reticle i{position:absolute;inset:25%;border:1px solid #fff0f8;border-radius:50%}
-.aim-reticle b{position:absolute;width:8px;height:8px;left:calc(50% - 4px);top:calc(50% - 4px);border-radius:50%;background:#fff;box-shadow:0 0 12px 4px #ff7fbe}
-.target-scan-line{position:absolute;left:7%;right:7%;top:8%;height:2px;background:#ff9bce;box-shadow:0 0 12px 4px #ff66b2;opacity:.8;animation:targetSweep 2.2s ease-in-out infinite alternate;pointer-events:none}
-@keyframes targetSweep{to{top:91%}}
-.shoot-status{min-height:22px;color:#ffe0f0;font:700 13px Arial,sans-serif}
-.shoot-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-.shoot-actions button{margin:5px 0}
-.shoot-actions #shootButton{background:linear-gradient(100deg,#e879ad,#a74d9b);border:1px solid #ffd0e5}
-.shoot-actions #shootButton:disabled{opacity:.45}
-.shoot-actions .shoot-cancel{background:#463047;box-shadow:none}
-.shoot-note{display:block;color:#cdaec5;font:10px/1.5 Arial,sans-serif;margin-top:8px}
-@media(prefers-reduced-motion:reduce){.target-scan-line{animation:none}}
-
 </style>
 </head>
 <body>
@@ -177,38 +137,8 @@ body:after{background:linear-gradient(180deg,rgba(15,7,22,.5),rgba(14,7,20,.75))
     <div class="memory-plaque"><span class="camera-icon">▣</span><strong><b id="memoryTotal">50</b> MEMORIES</strong><small>· ONE PAIYUR FAMILY ·</small></div>
   </section>
 
-  <button id="generateMemory" type="button" onclick="openShootChallenge()">🎯 Start Shooting Challenge</button>
+  <button id="generateMemory" type="button" onclick="revealMemory()">👑 Reveal a Memory 💖</button>
 
-  <section class="shoot-panel" id="shootPanel" style="display:none" hidden aria-label="Pookie shooting challenge">
-    <div class="shoot-panel-inner">
-      <div class="shoot-heading">🎯 P O O K I E S &nbsp; T A R G E T</div>
-      <p class="shoot-copy">Aim at the website QR code on the poster, then tap SHOOT!</p>
-      <div class="camera-frame">
-        <video id="targetVideo" autoplay playsinline muted></video>
-        <div class="aim-reticle" aria-hidden="true"><i></i><b></b></div>
-        <div class="target-scan-line"></div>
-      </div>
-      <p id="shootStatus" class="shoot-status" role="status">Opening camera…</p>
-      <div class="shoot-actions">
-        <button id="shootButton" type="button" disabled>🎯 SHOOT TARGET</button>
-        <button id="closeShoot" type="button" class="shoot-cancel">Cancel</button>
-      </div>
-      <small class="shoot-note">Scan the same website QR code printed on the poster. No second QR code is needed; no photo or video is saved.</small>
-    </div>
-  </section>
-
-  <section id="memoryCongrats" class="memory-congrats" hidden role="dialog" aria-modal="true" aria-labelledby="congratsTitle">
-    <div class="congrats-card">
-      <div class="congrats-crown">♛</div>
-      <div class="congrats-kicker">🎯 PERFECT SHOT · QR MATCHED 🎯</div>
-      <h2 id="congratsTitle">CONGRATULATIONS!</h2>
-      <div class="congrats-glow">💖</div>
-      <p class="congrats-main">YOU UNLOCKED</p>
-      <p class="congrats-memory">ONE PAIYUR POOKIES MEMORY</p>
-      <p class="congrats-small">A little surprise from our forever family awaits…</p>
-      <button id="openUnlockedMemory" type="button">✨ SCRATCH YOUR MEMORY ✨</button>
-    </div>
-  </section>
   <section class="card-wrap" id="memoryCard" aria-label="Scratch card memory" style="display:none">
     <div class="photo-stage" id="stage">
       <img id="memoryPhoto" src="assets/paiyur-fire-team-bg.webp" alt="Paiyur Pookies team poster memory" style="display:block">
@@ -344,92 +274,6 @@ canvas.addEventListener('pointercancel',()=>drawing=false);
 photo.onerror=()=>{photo.style.display='none';empty.style.display='block'};
 photo.onload=()=>{photo.style.display='block';empty.style.display='none'};
 photo.style.display='none';empty.style.display='none';
-
-/* Camera-first QR target challenge. QR detection is optional so unsupported browsers still open the camera. */
-const shootPanel=document.getElementById('shootPanel');
-const targetVideo=document.getElementById('targetVideo');
-const shootStatus=document.getElementById('shootStatus');
-const shootButton=document.getElementById('shootButton');
-const WEBSITE_QR_URL='https://codex-inn.github.io/paiyur-pookies/';
-let targetStream=null,targetDetector=null,targetFound=false,cameraLoop=false,qrDetectionAvailable=false;
-async function openShootChallenge(){
-  shootPanel.hidden=false;shootPanel.style.display='block';
-  shootStatus.textContent='Opening camera… please allow camera access.';
-  shootButton.disabled=true;targetFound=false;qrDetectionAvailable=false;
-  document.getElementById('generateMemory').style.display='none';
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-    shootStatus.textContent='Camera is unavailable in this browser. Open the website in Chrome and allow camera permission.';
-    return;
-  }
-  try{
-    targetStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'}}});
-    targetVideo.srcObject=targetStream;
-    targetVideo.muted=true;
-    await targetVideo.play();
-    shootButton.disabled=false;
-    if('BarcodeDetector' in window){
-      try{
-        targetDetector=new BarcodeDetector({formats:['qr_code']});
-        qrDetectionAvailable=true;
-        cameraLoop=true;
-        shootStatus.textContent='Camera ready. Aim at the existing website QR code; tap SHOOT when it is centred.';
-        scanWebsiteQR();
-      }catch(e){
-        shootStatus.textContent='Camera ready. Centre the existing website QR code in the target, then tap SHOOT.';
-      }
-    }else{
-      shootStatus.textContent='Camera ready. Centre the existing website QR code in the target, then tap SHOOT.';
-    }
-  }catch(err){
-    if(err&&err.name==='NotAllowedError')shootStatus.textContent='Camera permission denied. Allow Camera for this website in your browser settings, then reload.';
-    else if(err&&err.name==='NotFoundError')shootStatus.textContent='No camera was found on this device.';
-    else if(err&&err.name==='NotReadableError')shootStatus.textContent='Camera is busy in another app. Close other camera apps and try again.';
-    else shootStatus.textContent='Camera could not start. Open this HTTPS website in Chrome and allow camera access.';
-    shootButton.disabled=true;
-  }
-}
-async function scanWebsiteQR(){
-  if(!cameraLoop||!targetDetector||!targetVideo||targetVideo.readyState<2)return;
-  try{
-    const codes=await targetDetector.detect(targetVideo);
-    targetFound=codes.some(code=>(code.rawValue||'').replace(/\/$/,'')===WEBSITE_QR_URL.replace(/\/$/,''));
-    if(targetFound)shootStatus.textContent='🎯 WEBSITE QR LOCKED! Tap SHOOT!';
-  }catch(e){}
-  if(cameraLoop)requestAnimationFrame(scanWebsiteQR);
-}
-function closeShootChallenge(){
-  cameraLoop=false;
-  if(targetStream){targetStream.getTracks().forEach(track=>track.stop());targetStream=null;}
-  targetVideo.srcObject=null;shootPanel.hidden=true;shootPanel.style.display='none';
-  document.getElementById('generateMemory').style.display='block';
-}
-function shootAtTarget(){
-  if(!targetStream)return;
-  if(qrDetectionAvailable&&!targetFound){
-    shootStatus.textContent='Aim the camera at the existing Paiyur Pookies website QR code first!';
-    if('vibrate' in navigator){try{navigator.vibrate(100);}catch(e){}}
-    return;
-  }
-  shootStatus.textContent='🎯 DIRECT HIT! MEMORY UNLOCKED!';
-  shootButton.disabled=true;
-  if('vibrate' in navigator){try{navigator.vibrate([160,70,220,80,320,100,450]);}catch(e){}}
-  setTimeout(()=>{
-    closeShootChallenge();
-    document.getElementById('memoryCongrats').hidden=false;
-    document.getElementById('generateMemory').style.display='none';
-    fireCelebration();
-  },450);
-}
-document.getElementById('openUnlockedMemory').addEventListener('click',()=>{
-  document.getElementById('memoryCongrats').hidden=true;
-  revealMemory();
-  if('vibrate' in navigator){try{navigator.vibrate([100,50,180]);}catch(e){}}
-});
-/* The start button uses an inline handler so it remains directly clickable. */
-shootButton.addEventListener('click',shootAtTarget);
-document.getElementById('closeShoot').addEventListener('click',closeShootChallenge);
-window.addEventListener('pagehide',()=>{cameraLoop=false;if(targetStream)targetStream.getTracks().forEach(track=>track.stop());});
-
 
 </script>
 </body>
