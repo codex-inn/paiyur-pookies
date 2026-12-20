@@ -3,42 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10251c">
+<meta name="theme-color" content="#8f0808">
 <meta name="description" content="Scan, scratch and relive the memories of the Paiyur RAWE 2026 team.">
 <title>Paiyur Pookies — Scratch Your Memories</title>
 <style>
-:root{color-scheme:dark;--bg:#09140f;--panel:#14251b;--gold:#dfc17c;--cream:#f7f0df;--muted:#bdc8bb;--line:#8f7948}
+:root{color-scheme:dark;--bg:#100607;--panel:#21090b;--gold:#ffb0a0;--cream:#fff1ed;--muted:#d8b9b5;--line:#c72b27}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% -10%,#36553a 0,#182e20 38%,#09140f 78%);display:flex;justify-content:center}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% -10%,#b51b17 0,#571014 34%,#1b080b 72%,#080506 100%);display:flex;justify-content:center}
 main{width:min(100%,760px);padding:30px 18px 48px;text-align:center}
 .brand{font:600 10px/1.5 Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
 h1{font-size:clamp(42px,10vw,70px);line-height:.98;margin:17px 0 12px;font-weight:500;letter-spacing:-.04em}
-h1 span{color:var(--gold);font-style:italic}
+h1 span{color:#ff3029;font-style:italic;text-shadow:0 0 22px #ff241c88}
 .intro{color:var(--muted);font:14px/1.75 Arial,sans-serif;max-width:500px;margin:0 auto 23px}
-.badge{display:inline-block;border:1px solid #8e7846;border-radius:99px;padding:8px 14px;color:#ead59e;font:10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;margin-bottom:17px}
-.card-wrap{position:relative;margin:0 auto;width:min(100%,490px);padding:11px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#263d2b,#101d16);box-shadow:0 24px 70px #0009}
-.photo-stage{height:clamp(330px,92vw,470px);max-height:470px;position:relative;overflow:hidden;border-radius:15px;background:radial-gradient(circle at 50% 30%,#38543a,#17281d 65%,#101b14);display:grid;place-items:center}
+.badge{display:inline-block;border:1px solid #ff6255;border-radius:99px;padding:8px 14px;color:#ffd2c9;background:#3b090c;font:10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;margin-bottom:17px}
+.card-wrap{position:relative;margin:0 auto;width:min(100%,490px);padding:11px;border:1px solid #f04436;border-radius:22px;background:linear-gradient(145deg,#4a1113,#160709);box-shadow:0 24px 70px #000b,0 0 28px #d51e1e33}
+.photo-stage{height:clamp(330px,92vw,470px);max-height:470px;position:relative;overflow:hidden;border-radius:15px;background:radial-gradient(circle at 50% 25%,#761a19,#310b10 62%,#120609);display:grid;place-items:center}
 #memoryPhoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
 .empty{position:relative;z-index:1;padding:28px;max-width:360px}
 .empty .icon{font-size:45px;color:var(--gold)}
 .empty h2{font-size:27px;font-weight:400;margin:15px 0 9px}
-.empty p{font:13px/1.7 Arial,sans-serif;color:#c6d0c2;margin:0}
+.empty p{font:13px/1.7 Arial,sans-serif;color:#e3c3bd;margin:0}
 #scratch{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;z-index:2}
 .caption{padding:17px 8px 8px;min-height:66px}
 .caption strong{display:block;color:var(--gold);font-size:20px;font-weight:400}
 .caption small{display:block;color:var(--muted);font:10px Arial,sans-serif;letter-spacing:.12em;margin-top:7px}
-.hint{color:#dfcea2;font:10px Arial,sans-serif;letter-spacing:.1em;margin:17px 0 0}
-button{border:0;border-radius:99px;padding:14px 22px;background:linear-gradient(135deg,#ecd69b,#bd954c);color:#172218;font-weight:700;letter-spacing:.03em;cursor:pointer;margin:12px 5px;font-size:13px}
+.hint{color:#ff9a82;font:10px Arial,sans-serif;letter-spacing:.1em;margin:17px 0 0}
+button{border:0;border-radius:99px;padding:14px 22px;background:linear-gradient(135deg,#ffb09b,#ff3028 55%,#9d090d);color:#fff5f0;box-shadow:0 7px 24px #f21e1e44;font-weight:700;letter-spacing:.03em;cursor:pointer;margin:12px 5px;font-size:13px}
 button:disabled{opacity:.45;cursor:not-allowed}
 .status{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:9px 13px;border:1px solid #ffffff22;border-radius:99px;color:#c9d3c7;font:11px Arial,sans-serif}
-.dot{width:7px;height:7px;border-radius:50%;background:#d6b86e;box-shadow:0 0 10px #d6b86e}
+.dot{width:7px;height:7px;border-radius:50%;background:#ff3b2e;box-shadow:0 0 10px #ff3b2e}
 #qrArea{margin:39px auto 0;padding:25px 12px 0;border-top:1px solid #ffffff20;max-width:500px}
-#qrArea h2{font-weight:400;color:var(--gold);font-size:25px;margin:0 0 8px}
+#qrArea h2{font-weight:400;color:#ff7766;font-size:25px;margin:0 0 8px}
 #qrNote{font:12px/1.7 Arial,sans-serif;color:var(--muted);margin:0 auto;max-width:390px}
 #qrcode{display:inline-block;background:white;padding:12px;border-radius:12px;margin:17px auto 5px;min-width:204px;min-height:204px}
 #qrcode img,#qrcode canvas{display:block;margin:auto}
 .qr-fallback{color:#172218;font:12px Arial,sans-serif;padding:65px 10px}
-footer{margin-top:38px;color:#879b8a;font:10px Arial,sans-serif;letter-spacing:.15em}
+footer{margin-top:38px;color:#bd7772;font:10px Arial,sans-serif;letter-spacing:.15em}
 @media(max-width:420px){main{padding:25px 13px 40px}.photo-stage{height:360px}.empty{padding:20px}}
 </style>
 </head>
@@ -46,8 +46,8 @@ footer{margin-top:38px;color:#879b8a;font:10px Arial,sans-serif;letter-spacing:.
 <main>
   <div class="brand">TNAU · RAWE 2026 · PAIYUR TEAM</div>
   <h1>Paiyur <span>Pookies</span></h1>
-  <div class="badge">A little box of big memories</div>
-  <p class="intro">One scan. One scratch. One little surprise. Celebrate the people, places and moments that made our Paiyur journey special. 💚</p>
+  <div class="badge">THE FIRE OF PAIYUR MEMORIES</div>
+  <p class="intro">One scan. One scratch. A spark of memories. Relive the people, places and unforgettable moments of our Paiyur journey. 🔥</p>
 
   <section class="card-wrap" aria-label="Scratch card memory">
     <div class="photo-stage" id="stage">
@@ -74,7 +74,7 @@ footer{margin-top:38px;color:#879b8a;font:10px Arial,sans-serif;letter-spacing:.
     <div id="qrcode"><div class="qr-fallback">Preparing QR code…</div></div>
     <br><button id="downloadQr" disabled>Download QR code</button>
   </section>
-  <footer>MADE WITH 💚 FOR THE PAIYUR RAWE FAMILY</footer>
+  <footer>MADE WITH ❤️ FOR THE PAIYUR RAWE FAMILY</footer>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
@@ -92,14 +92,14 @@ function setupScratch(){
   canvas.height=Math.round(r.height*dpr);
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.globalCompositeOperation='source-over';
-  ctx.fillStyle='#b9b9b2';
+  ctx.fillStyle='#4b1014';
   ctx.fillRect(0,0,r.width,r.height);
   const grad=ctx.createLinearGradient(0,0,r.width,r.height);
-  grad.addColorStop(0,'#dedbd0');grad.addColorStop(.5,'#a8aaa0');grad.addColorStop(1,'#d4cdbb');
+  grad.addColorStop(0,'#ff9b82');grad.addColorStop(.35,'#d52a25');grad.addColorStop(.7,'#651015');grad.addColorStop(1,'#21080d');
   ctx.fillStyle=grad;ctx.fillRect(0,0,r.width,r.height);
-  ctx.fillStyle='#343b33';ctx.textAlign='center';ctx.font='600 13px Arial';
-  ctx.fillText('✦  SCRATCH TO REVEAL  ✦',r.width/2,r.height/2);
-  ctx.font='11px Arial';ctx.fillText('A PAIYUR MEMORY IS WAITING',r.width/2,r.height/2+24);
+  ctx.fillStyle='#fff0e9';ctx.textAlign='center';ctx.font='600 13px Arial';
+  ctx.fillText('🔥  SCRATCH TO REVEAL  🔥',r.width/2,r.height/2);
+  ctx.font='11px Arial';ctx.fillText('REVEAL THE FIRE OF OUR MEMORIES',r.width/2,r.height/2+24);
   ctx.globalCompositeOperation='destination-out';
   canvas.style.display='block';canvas.style.opacity='1';revealed=false;
 }
