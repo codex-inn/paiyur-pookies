@@ -165,7 +165,7 @@ body:after{background:linear-gradient(180deg,rgba(15,7,22,.5),rgba(14,7,20,.75))
   <section class="shoot-panel" id="shootPanel" hidden aria-label="Pookie shooting challenge">
     <div class="shoot-panel-inner">
       <div class="shoot-heading">🎯 P O O K I E S &nbsp; T A R G E T</div>
-      <p class="shoot-copy">Aim at the printed Pookie Crown target on the wall. Tap SHOOT to unlock your memory!</p>
+      <p class="shoot-copy">Aim at the website QR code on the poster, then tap SHOOT!</p>
       <div class="camera-frame">
         <video id="targetVideo" autoplay playsinline muted></video>
         <div class="aim-reticle" aria-hidden="true"><i></i><b></b></div>
@@ -176,7 +176,7 @@ body:after{background:linear-gradient(180deg,rgba(15,7,22,.5),rgba(14,7,20,.75))
         <button id="shootButton" type="button" disabled>🎯 SHOOT TARGET</button>
         <button id="closeShoot" type="button" class="shoot-cancel">Cancel</button>
       </div>
-      <small class="shoot-note">Camera stays on this page. Aim at the printed crown target and tap SHOOT. No photo or video is saved.</small>
+      <small class="shoot-note">Scan the same website QR code printed on the poster. No second QR code is needed; no photo or video is saved.</small>
     </div>
   </section>
 
@@ -316,46 +316,60 @@ photo.onerror=()=>{photo.style.display='none';empty.style.display='block'};
 photo.onload=()=>{photo.style.display='block';empty.style.display='none'};
 photo.style.display='none';empty.style.display='none';
 
-/* Camera aim-and-shoot challenge: the printed crown is a visual target, not a second QR. */
+/* Scan the existing website QR as the shooting target. No second QR is needed. */
 const shootPanel=document.getElementById('shootPanel');
 const targetVideo=document.getElementById('targetVideo');
 const shootStatus=document.getElementById('shootStatus');
 const shootButton=document.getElementById('shootButton');
-let targetStream=null;
+const WEBSITE_QR_URL='https://codex-inn.github.io/paiyur-pookies/';
+let targetStream=null,targetDetector=null,targetFound=false,cameraLoop=false;
 async function openShootChallenge(){
   shootPanel.hidden=false;
   shootStatus.textContent='Opening camera… allow camera access if asked.';
-  shootButton.disabled=true;
+  shootButton.disabled=true;targetFound=false;
   document.getElementById('generateMemory').style.display='none';
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-    shootStatus.textContent='Camera access is unavailable. Open this page in Chrome over HTTPS.';
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!('BarcodeDetector' in window)){
+    shootStatus.textContent='QR scanning needs Chrome on Android with camera permission. Please open this page in Chrome.';
     return;
   }
   try{
+    targetDetector=new BarcodeDetector({formats:['qr_code']});
     targetStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
     targetVideo.srcObject=targetStream;
     await targetVideo.play();
-    shootButton.disabled=false;
-    shootStatus.textContent='Aim at the printed Pookie Crown target on the wall. Tap SHOOT!';
+    cameraLoop=true;
+    shootStatus.textContent='Aim at the same website QR code on the poster. Tap SHOOT when it is in the frame!';
+    scanWebsiteQR();
   }catch(err){
     shootStatus.textContent=err&&err.name==='NotAllowedError'?'Camera permission was blocked. Allow camera access in browser settings and try again.':'Could not open the camera. Use HTTPS and allow camera access.';
-    shootButton.disabled=true;
   }
 }
+async function scanWebsiteQR(){
+  if(!cameraLoop||!targetDetector||!targetVideo||targetVideo.readyState<2)return;
+  try{
+    const codes=await targetDetector.detect(targetVideo);
+    targetFound=codes.some(code=>(code.rawValue||'').replace(/\\/$/,'')===WEBSITE_QR_URL.replace(/\\/$/,''));
+    if(targetFound)shootStatus.textContent='🎯 WEBSITE QR LOCKED! Tap SHOOT!';
+  }catch(e){}
+  if(cameraLoop)requestAnimationFrame(scanWebsiteQR);
+}
 function closeShootChallenge(){
+  cameraLoop=false;
   if(targetStream){targetStream.getTracks().forEach(track=>track.stop());targetStream=null;}
   targetVideo.srcObject=null;shootPanel.hidden=true;
   document.getElementById('generateMemory').style.display='block';
 }
 function shootAtTarget(){
   if(!targetStream)return;
-  shootStatus.textContent='🎯 DIRECT HIT! POKIE CROWN TARGET UNLOCKED!';
-  if('vibrate' in navigator){try{navigator.vibrate([90,50,180]);}catch(e){}}
+  if(!targetFound){
+    shootStatus.textContent='Aim the camera at the existing Paiyur Pookies website QR code first!';
+    if('vibrate' in navigator){try{navigator.vibrate(100);}catch(e){}}
+    return;
+  }
+  shootStatus.textContent='🎯 DIRECT HIT! MEMORY UNLOCKED!';
   shootButton.disabled=true;
-  setTimeout(()=>{
-    closeShootChallenge();
-    revealMemory();
-  },650);
+  if('vibrate' in navigator){try{navigator.vibrate([90,50,180]);}catch(e){}}
+  setTimeout(()=>{closeShootChallenge();revealMemory();},650);
 }
 document.getElementById('generateMemory').addEventListener('click',openShootChallenge);
 shootButton.addEventListener('click',shootAtTarget);
