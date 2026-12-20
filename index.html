@@ -316,32 +316,47 @@ photo.onerror=()=>{photo.style.display='none';empty.style.display='block'};
 photo.onload=()=>{photo.style.display='block';empty.style.display='none'};
 photo.style.display='none';empty.style.display='none';
 
-/* Scan the existing website QR as the shooting target. No second QR is needed. */
+/* Camera-first QR target challenge. QR detection is optional so unsupported browsers still open the camera. */
 const shootPanel=document.getElementById('shootPanel');
 const targetVideo=document.getElementById('targetVideo');
 const shootStatus=document.getElementById('shootStatus');
 const shootButton=document.getElementById('shootButton');
 const WEBSITE_QR_URL='https://codex-inn.github.io/paiyur-pookies/';
-let targetStream=null,targetDetector=null,targetFound=false,cameraLoop=false;
+let targetStream=null,targetDetector=null,targetFound=false,cameraLoop=false,qrDetectionAvailable=false;
 async function openShootChallenge(){
   shootPanel.hidden=false;
-  shootStatus.textContent='Opening camera… allow camera access if asked.';
-  shootButton.disabled=true;targetFound=false;
+  shootStatus.textContent='Opening camera… please allow camera access.';
+  shootButton.disabled=true;targetFound=false;qrDetectionAvailable=false;
   document.getElementById('generateMemory').style.display='none';
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!('BarcodeDetector' in window)){
-    shootStatus.textContent='QR scanning needs Chrome on Android with camera permission. Please open this page in Chrome.';
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    shootStatus.textContent='Camera is unavailable in this browser. Open the website in Chrome and allow camera permission.';
     return;
   }
   try{
-    targetDetector=new BarcodeDetector({formats:['qr_code']});
-    targetStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+    targetStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'}}});
     targetVideo.srcObject=targetStream;
+    targetVideo.muted=true;
     await targetVideo.play();
-    cameraLoop=true;
-    shootStatus.textContent='Aim at the same website QR code on the poster. Tap SHOOT when it is in the frame!';
-    scanWebsiteQR();
+    shootButton.disabled=false;
+    if('BarcodeDetector' in window){
+      try{
+        targetDetector=new BarcodeDetector({formats:['qr_code']});
+        qrDetectionAvailable=true;
+        cameraLoop=true;
+        shootStatus.textContent='Camera ready. Aim at the existing website QR code; tap SHOOT when it is centred.';
+        scanWebsiteQR();
+      }catch(e){
+        shootStatus.textContent='Camera ready. Centre the existing website QR code in the target, then tap SHOOT.';
+      }
+    }else{
+      shootStatus.textContent='Camera ready. Centre the existing website QR code in the target, then tap SHOOT.';
+    }
   }catch(err){
-    shootStatus.textContent=err&&err.name==='NotAllowedError'?'Camera permission was blocked. Allow camera access in browser settings and try again.':'Could not open the camera. Use HTTPS and allow camera access.';
+    if(err&&err.name==='NotAllowedError')shootStatus.textContent='Camera permission denied. Allow Camera for this website in your browser settings, then reload.';
+    else if(err&&err.name==='NotFoundError')shootStatus.textContent='No camera was found on this device.';
+    else if(err&&err.name==='NotReadableError')shootStatus.textContent='Camera is busy in another app. Close other camera apps and try again.';
+    else shootStatus.textContent='Camera could not start. Open this HTTPS website in Chrome and allow camera access.';
+    shootButton.disabled=true;
   }
 }
 async function scanWebsiteQR(){
@@ -361,7 +376,7 @@ function closeShootChallenge(){
 }
 function shootAtTarget(){
   if(!targetStream)return;
-  if(!targetFound){
+  if(qrDetectionAvailable&&!targetFound){
     shootStatus.textContent='Aim the camera at the existing Paiyur Pookies website QR code first!';
     if('vibrate' in navigator){try{navigator.vibrate(100);}catch(e){}}
     return;
