@@ -270,7 +270,7 @@ function scratchAt(e){
   for(let i=3;i<pixels.length;i+=32){total++;if(pixels[i]<20)clear++}
   if(total&&clear/total>.48){
     revealed=true;fireCelebration();canvas.style.transition='opacity .35s';canvas.style.opacity='0';
-    setTimeout(()=>{canvas.style.display='none';document.getElementById('memoryCard').classList.add('photo-revealed');document.getElementById('memoryCaption').style.display='block';document.getElementById('memoryMessage').style.display='block';document.getElementById('generateMemory').style.display='block'},360);
+    setTimeout(()=>{canvas.style.display='none';document.getElementById('memoryCard').classList.add('photo-revealed');document.getElementById('memoryCaption').style.display='block';document.getElementById('memoryMessage').style.display='block';document.getElementById('generateMemory').style.display='block';document.getElementById('generateMemory').style.display='block'},360);
   }
 }
 canvas.addEventListener('pointerdown',e=>{drawing=true;canvas.setPointerCapture(e.pointerId);scratchAt(e)});
@@ -282,8 +282,7 @@ photo.onload=()=>{photo.style.display='block';empty.style.display='none'};
 photo.style.display='none';empty.style.display='none';
 
 
-/* Automatically show one random memory when the page opens. */
-revealMemory();
+/* Wait for the visitor to tap Reveal Memory. */
 </script>
 </body>
 </html>
