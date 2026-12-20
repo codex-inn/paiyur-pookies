@@ -160,9 +160,9 @@ body:after{background:linear-gradient(180deg,rgba(15,7,22,.5),rgba(14,7,20,.75))
     <div class="memory-plaque"><span class="camera-icon">▣</span><strong><b id="memoryTotal">50</b> MEMORIES</strong><small>· ONE PAIYUR FAMILY ·</small></div>
   </section>
 
-  <button id="generateMemory" type="button">🎯 Start Shooting Challenge</button>
+  <button id="generateMemory" type="button" onclick="openShootChallenge()">🎯 Start Shooting Challenge</button>
 
-  <section class="shoot-panel" id="shootPanel" hidden aria-label="Pookie shooting challenge">
+  <section class="shoot-panel" id="shootPanel" style="display:none" hidden aria-label="Pookie shooting challenge">
     <div class="shoot-panel-inner">
       <div class="shoot-heading">🎯 P O O K I E S &nbsp; T A R G E T</div>
       <p class="shoot-copy">Aim at the website QR code on the poster, then tap SHOOT!</p>
@@ -324,7 +324,7 @@ const shootButton=document.getElementById('shootButton');
 const WEBSITE_QR_URL='https://codex-inn.github.io/paiyur-pookies/';
 let targetStream=null,targetDetector=null,targetFound=false,cameraLoop=false,qrDetectionAvailable=false;
 async function openShootChallenge(){
-  shootPanel.hidden=false;
+  shootPanel.hidden=false;shootPanel.style.display='block';
   shootStatus.textContent='Opening camera… please allow camera access.';
   shootButton.disabled=true;targetFound=false;qrDetectionAvailable=false;
   document.getElementById('generateMemory').style.display='none';
@@ -371,7 +371,7 @@ async function scanWebsiteQR(){
 function closeShootChallenge(){
   cameraLoop=false;
   if(targetStream){targetStream.getTracks().forEach(track=>track.stop());targetStream=null;}
-  targetVideo.srcObject=null;shootPanel.hidden=true;
+  targetVideo.srcObject=null;shootPanel.hidden=true;shootPanel.style.display='none';
   document.getElementById('generateMemory').style.display='block';
 }
 function shootAtTarget(){
@@ -386,7 +386,7 @@ function shootAtTarget(){
   if('vibrate' in navigator){try{navigator.vibrate([90,50,180]);}catch(e){}}
   setTimeout(()=>{closeShootChallenge();revealMemory();},650);
 }
-document.getElementById('generateMemory').addEventListener('click',openShootChallenge);
+/* The start button uses an inline handler so it remains directly clickable. */
 shootButton.addEventListener('click',shootAtTarget);
 document.getElementById('closeShoot').addEventListener('click',closeShootChallenge);
 window.addEventListener('pagehide',()=>{cameraLoop=false;if(targetStream)targetStream.getTracks().forEach(track=>track.stop());});
