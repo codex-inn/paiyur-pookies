@@ -147,7 +147,8 @@ function revealMemory(){
   document.getElementById('memoryCard').style.display='block';
   document.getElementById('scratchHint').style.display='block';
   document.getElementById('memoryCaption').style.display='none';
-  document.getElementById('generateMemory').textContent='✨ Generate another memory';
+  document.getElementById('generateMemory').style.display='block';
+  document.getElementById('generateMemory').textContent='✨ Generate a memory';
   setupScratch();
 }
 function fireCelebration(){
@@ -172,7 +173,7 @@ function scratchAt(e){
   for(let i=3;i<pixels.length;i+=32){total++;if(pixels[i]<20)clear++}
   if(total&&clear/total>.48){
     revealed=true;fireCelebration();canvas.style.transition='opacity .35s';canvas.style.opacity='0';
-    setTimeout(()=>{canvas.style.display='none';document.getElementById('memoryCaption').style.display='block'},360);
+    setTimeout(()=>{canvas.style.display='none';document.getElementById('memoryCaption').style.display='block';document.getElementById('generateMemory').style.display='none'},360);
   }
 }
 canvas.addEventListener('pointerdown',e=>{drawing=true;canvas.setPointerCapture(e.pointerId);scratchAt(e)});
